@@ -1,0 +1,19 @@
+{
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.268",
+  "server": "",
+  "managed": [
+    "mods",
+    "shaderpacks",
+    "resourcepacks"
+  ],
+  "configOnce": true,
+  "external": [
+    {
+      "path": "mods/geckolib-neoforge-1.21.1-4.9.5.jar",
+      "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/fTQxFFMT/geckolib-neoforge-1.21.1-4.9.5.jar",
+      "sha1": "2fb214ad87ef129d260232f6786716b85e438d58",
+      "size": 638963
+    }
+  ]
+}
