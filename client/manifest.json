@@ -1,5 +1,5 @@
 {
- "version": "2026-11-27T17:57:06.482Z",
+ "version": "2026-11-27T19:03:50.183Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -7,7 +7,7 @@
   "shaderpacks",
   "resourcepacks"
  ],
- "server": "",
+ "server": "91.197.6.164:22974",
  "files": [
   {
    "path": "mods/bestiaire-0.7.0.jar",
