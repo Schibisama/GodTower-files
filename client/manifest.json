@@ -1,5 +1,5 @@
 {
- "version": "2026-11-28T00:18:53.556Z",
+ "version": "2026-11-28T00:33:56.512Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -10,9 +10,9 @@
  "server": "91.197.6.164:22974",
  "files": [
   {
-   "path": "mods/bestiaire-0.9.0.jar",
-   "sha1": "2e3ec256dee6cc97276da1403f6f2a8e3f958f1d",
-   "size": 118339
+   "path": "mods/bestiaire-0.10.0.jar",
+   "sha1": "4a6a0b383ccfb6785748fb79fea5c18db24d28fa",
+   "size": 127737
   },
   {
    "path": "mods/geckolib-neoforge-1.21.1-4.9.5.jar",
