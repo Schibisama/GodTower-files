@@ -1,5 +1,5 @@
 {
- "version": "2026-11-28T15:08:09.584Z",
+ "version": "2026-11-28T15:24:04.032Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -21,9 +21,9 @@
    "size": 98178
   },
   {
-   "path": "mods/bestiaire-0.16.1.jar",
-   "sha1": "2acb1cfc1d9504f25f568c835eec73378f88ca44",
-   "size": 271758
+   "path": "mods/bestiaire-0.17.0.jar",
+   "sha1": "c18ba4fbf6054f324bcfdd1be7ae5bf3906c7189",
+   "size": 280403
   },
   {
    "path": "mods/fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
