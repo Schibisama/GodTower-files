@@ -1,5 +1,5 @@
 {
- "version": "2026-11-28T02:49:09.109Z",
+ "version": "2026-11-28T12:22:46.076Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -10,14 +10,26 @@
  "server": "91.197.6.164:22974",
  "files": [
   {
-   "path": "mods/armes-0.4.0.jar",
-   "sha1": "eeec5b782c2f1f5ccba55bec11fcb194173cb477",
-   "size": 69186
+   "path": "mods/architectury-13.0.12-neoforge.jar",
+   "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
+   "size": 584731,
+   "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar"
+  },
+  {
+   "path": "mods/armes-0.5.0.jar",
+   "sha1": "5acea7e1167d0759c39392ec4ecaebaeaf289b01",
+   "size": 97045
   },
   {
    "path": "mods/bestiaire-0.12.0.jar",
    "sha1": "c633c25c9f11488b920d789e2ec77d61b8559ccf",
    "size": 140641
+  },
+  {
+   "path": "mods/fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
+   "sha1": "aa04a2ddbce2f50b21d667d2f3e589f9e043e472",
+   "size": 2392720,
+   "url": "https://cdn.modrinth.com/data/hYykXjDp/versions/jRuOkBAG/fzzy_config-0.7.7%2Bfix1%2B1.21%2Bneoforge.jar"
   },
   {
    "path": "mods/geckolib-neoforge-1.21.1-4.9.5.jar",
@@ -26,10 +38,28 @@
    "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/fTQxFFMT/geckolib-neoforge-1.21.1-4.9.5.jar"
   },
   {
+   "path": "mods/kotlinforforge-5.13.0-all.jar",
+   "sha1": "b1d5563f4e3db9ec4a4a2b371560aa171d6de237",
+   "size": 7364729,
+   "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar"
+  },
+  {
    "path": "mods/player-animation-lib-forge-2.0.4+1.21.1.jar",
    "sha1": "05be8ddcc78532b9a5520c718edc6c971cd0057c",
    "size": 203149,
    "url": "https://cdn.modrinth.com/data/gedNE4y2/versions/HJZB6bmA/player-animation-lib-forge-2.0.4%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/simplyswords-neoforge-1.70.2-1.21.1.jar",
+   "sha1": "05b074ff774467f1fe9fb5592151b7845c321cbc",
+   "size": 16282660,
+   "url": "https://cdn.modrinth.com/data/bK3Ubu9p/versions/nS0Yahr5/simplyswords-neoforge-1.70.2-1.21.1.jar"
+  },
+  {
+   "path": "mods/SimplyTooltips-neoforge-0.1.5.jar",
+   "sha1": "6227453d5b628b1009d6ec516a0da5b588849744",
+   "size": 5512986,
+   "url": "https://cdn.modrinth.com/data/6avVoBVB/versions/Zb6dytvm/SimplyTooltips-neoforge-0.1.5.jar"
   }
  ]
 }
