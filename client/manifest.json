@@ -1,5 +1,5 @@
 {
- "version": "2026-11-28T01:21:09.976Z",
+ "version": "2026-11-28T02:06:04.176Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -10,9 +10,9 @@
  "server": "91.197.6.164:22974",
  "files": [
   {
-   "path": "mods/armes-0.1.0.jar",
-   "sha1": "b5e03c468b25b06de7592c055563fc260e7dd81e",
-   "size": 18687
+   "path": "mods/armes-0.2.0.jar",
+   "sha1": "349b99f941d01d2e2d6b220cf354b8c5955e56f7",
+   "size": 35890
   },
   {
    "path": "mods/bestiaire-0.12.0.jar",
