@@ -1,5 +1,5 @@
 {
- "version": "2026-11-28T02:22:59.195Z",
+ "version": "2026-11-28T02:48:58.045Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -10,9 +10,9 @@
  "server": "91.197.6.164:22974",
  "files": [
   {
-   "path": "mods/armes-0.3.0.jar",
-   "sha1": "215f03b11e1a01d12fe45bcdd75eea7112b466ce",
-   "size": 37360
+   "path": "mods/armes-0.4.0.jar",
+   "sha1": "eeec5b782c2f1f5ccba55bec11fcb194173cb477",
+   "size": 69186
   },
   {
    "path": "mods/bestiaire-0.12.0.jar",
@@ -24,6 +24,12 @@
    "sha1": "2fb214ad87ef129d260232f6786716b85e438d58",
    "size": 638963,
    "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/fTQxFFMT/geckolib-neoforge-1.21.1-4.9.5.jar"
+  },
+  {
+   "path": "mods/player-animation-lib-forge-2.0.4+1.21.1.jar",
+   "sha1": "05be8ddcc78532b9a5520c718edc6c971cd0057c",
+   "size": 203149,
+   "url": "https://cdn.modrinth.com/data/gedNE4y2/versions/HJZB6bmA/player-animation-lib-forge-2.0.4%2B1.21.1.jar"
   }
  ]
 }
