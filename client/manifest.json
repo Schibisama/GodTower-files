@@ -1,5 +1,5 @@
 {
- "version": "2026-11-28T23:20:40.933Z",
+ "version": "2026-11-29T11:38:16.390Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -16,14 +16,26 @@
    "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar"
   },
   {
-   "path": "mods/armes-0.6.0.jar",
-   "sha1": "70eaba12396ce88933a70d8ab8caac60ea26b926",
-   "size": 98178
+   "path": "mods/armes-0.7.0.jar",
+   "sha1": "374df113d6a6a474399b496a5da57746d7a865a1",
+   "size": 102061
   },
   {
-   "path": "mods/bestiaire-0.20.1.jar",
-   "sha1": "51044c6ea5df64d7cd515ebb1226f93179142b24",
-   "size": 476754
+   "path": "mods/bestiaire-0.21.0.jar",
+   "sha1": "54f0244303aabd8aaa411d296477e6604041327b",
+   "size": 515440
+  },
+  {
+   "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
+   "sha1": "bacbc8c86671663e9998b141c5732250c1f4d4fb",
+   "size": 1045389,
+   "url": "https://cdn.modrinth.com/data/5sy6g3kz/versions/VhIOvcXP/bettercombat-neoforge-2.4.0%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/cloth-config-15.0.140-neoforge.jar",
+   "sha1": "c3e5733ba4503b102589a026000fd5ce0212f6f2",
+   "size": 1163890,
+   "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/izKINKFg/cloth-config-15.0.140-neoforge.jar"
   },
   {
    "path": "mods/fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
