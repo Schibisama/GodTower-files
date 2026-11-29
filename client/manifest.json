@@ -1,5 +1,5 @@
 {
- "version": "2026-11-29T11:38:29.483Z",
+ "version": "2026-11-29T12:14:57.369Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -16,14 +16,14 @@
    "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar"
   },
   {
-   "path": "mods/armes-0.7.0.jar",
-   "sha1": "374df113d6a6a474399b496a5da57746d7a865a1",
-   "size": 102061
+   "path": "mods/armes-0.8.0.jar",
+   "sha1": "3361c7dd071019e0a632ce3624170a16ca3b918e",
+   "size": 111175
   },
   {
-   "path": "mods/bestiaire-0.21.0.jar",
-   "sha1": "54f0244303aabd8aaa411d296477e6604041327b",
-   "size": 515440
+   "path": "mods/bestiaire-0.21.1.jar",
+   "sha1": "d3b6980115dc2e410c0d0eda02ea1fd27d321b02",
+   "size": 520785
   },
   {
    "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
