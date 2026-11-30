@@ -1,5 +1,5 @@
 {
- "version": "2026-11-30T00:50:53.842Z",
+ "version": "2026-11-30T00:52:34.966Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -21,9 +21,9 @@
    "size": 123675
   },
   {
-   "path": "mods/bestiaire-0.25.6.jar",
-   "sha1": "10f01b8fa8b4c56d012c47bb3d8a16e2e4b883e4",
-   "size": 5218950
+   "path": "mods/bestiaire-0.25.7.jar",
+   "sha1": "b574fc3e3e9e341e37d452484062a00a18788a91",
+   "size": 5218845
   },
   {
    "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
