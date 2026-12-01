@@ -1,5 +1,5 @@
 {
- "version": "2026-12-01T16:19:58.975Z",
+ "version": "2026-12-01T21:26:25.138Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -9,6 +9,24 @@
  ],
  "server": "91.197.6.164:22974",
  "files": [
+  {
+   "path": "mods/additional_rpg_jewelry-neoforge-2.4.0+1.21.1.jar",
+   "sha1": "6b9e7cacb13dcbc0b0d8475ada71bd7d6277590b",
+   "size": 271165,
+   "url": "https://cdn.modrinth.com/data/rULzJh3O/versions/4BPWOOc1/additional_rpg_jewelry-neoforge-2.4.0%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/archers_expansion-neoforge-2.2.2-1.21.1.jar",
+   "sha1": "cb4a36e1495a08754d30576a2a53cda4c5aa0765",
+   "size": 1022189,
+   "url": "https://cdn.modrinth.com/data/1BHIIm4m/versions/YyJh3ocW/archers_expansion-neoforge-2.2.2%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/archers-neoforge-3.1.3+1.21.1.jar",
+   "sha1": "75164980b2e88b5a1f1fffb7fdcffb51d2f7d8a4",
+   "size": 903289,
+   "url": "https://cdn.modrinth.com/data/QgooUXAJ/versions/7oSRQwU0/archers-neoforge-3.1.3%2B1.21.1.jar"
+  },
   {
    "path": "mods/architectury-13.0.12-neoforge.jar",
    "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
@@ -21,9 +39,27 @@
    "size": 123675
   },
   {
-   "path": "mods/bestiaire-0.30.0.jar",
-   "sha1": "86a501fa0add42041e16aa0da8bbf10b9ca13b8d",
-   "size": 5567349
+   "path": "mods/armor_model_api-neoforge-1.1.0+1.21.1.jar",
+   "sha1": "616a2e4578b4b41af2752459fd12b970fa4809c6",
+   "size": 91856,
+   "url": "https://cdn.modrinth.com/data/onz2NN2n/versions/QRkmKYGJ/armor_model_api-neoforge-1.1.0%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/bards_rpg-neoforge-1.2.2-1.21.1.jar",
+   "sha1": "4ab96b75a2e439bf4137967bed74855cc6bb24c8",
+   "size": 9708670,
+   "url": "https://cdn.modrinth.com/data/kL7Bjgmw/versions/MEzXuDMf/bards_rpg-neoforge-1.2.2-1.21.1.jar"
+  },
+  {
+   "path": "mods/berserker_rpg-neoforge-3.2.1-1.21.1.jar",
+   "sha1": "edfba930c853c4b6ee234a62ef14ce0dcc8743e6",
+   "size": 626797,
+   "url": "https://cdn.modrinth.com/data/8hqOZzxM/versions/W5IDK0rr/berserker_rpg-neoforge-3.2.1%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/bestiaire-0.31.0.jar",
+   "sha1": "a311e999fddad9d553599aae18f8710fa89de801",
+   "size": 5580211
   },
   {
    "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
@@ -32,10 +68,40 @@
    "url": "https://cdn.modrinth.com/data/5sy6g3kz/versions/VhIOvcXP/bettercombat-neoforge-2.4.0%2B1.21.1.jar"
   },
   {
+   "path": "mods/bundle-api-neoforge-1.1.0.jar",
+   "sha1": "49ea32e2872c9738363eb76a97ce0553bd2ff756",
+   "size": 64124,
+   "url": "https://cdn.modrinth.com/data/n8QN6Z1a/versions/w5F5wdko/bundle-api-neoforge-1.1.0.jar"
+  },
+  {
    "path": "mods/cloth-config-15.0.140-neoforge.jar",
    "sha1": "c3e5733ba4503b102589a026000fd5ce0212f6f2",
    "size": 1163890,
    "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/izKINKFg/cloth-config-15.0.140-neoforge.jar"
+  },
+  {
+   "path": "mods/critical_strike-neoforge-1.0.4+1.21.1.jar",
+   "sha1": "e6bf40bd03826c5ce2d57153b8bd9f3463cf5111",
+   "size": 133273,
+   "url": "https://cdn.modrinth.com/data/ilvNBzFn/versions/2LZ76MSH/critical_strike-neoforge-1.0.4%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/curios-neoforge-9.6.1-1.21.1.jar",
+   "sha1": "0655348ff267e114dff016332ea7ed4527b43284",
+   "size": 411934,
+   "url": "https://cdn.modrinth.com/data/vvuO3ImH/versions/8lywiRts/curios-neoforge-9.6.1%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/elemental_wizards_rpg-neoforge-3.2.3-1.21.1.jar",
+   "sha1": "24e779249d2cfc4d2cfa02c29ee84d649f4be080",
+   "size": 1388214,
+   "url": "https://cdn.modrinth.com/data/PeZ4h4i0/versions/5zeXxWQc/elemental_wizards_rpg-neoforge-3.2.3%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/forcemaster_rpg-neoforge-3.2.1-1.21.1.jar",
+   "sha1": "509c7cd8f5e9992539866c9131e3eebc79c2199b",
+   "size": 677070,
+   "url": "https://cdn.modrinth.com/data/K3yHebFL/versions/4D3AhrOL/forcemaster_rpg-neoforge-3.2.1%2B1.21.1.jar"
   },
   {
    "path": "mods/fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
@@ -50,16 +116,70 @@
    "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/fTQxFFMT/geckolib-neoforge-1.21.1-4.9.5.jar"
   },
   {
+   "path": "mods/jewelry-neoforge-2.5.1+1.21.1.jar",
+   "sha1": "b284c9b53ada2912ed49728d7e6846f8d2f89b1f",
+   "size": 628210,
+   "url": "https://cdn.modrinth.com/data/sNJAIjUm/versions/iLTExB6G/jewelry-neoforge-2.5.1%2B1.21.1.jar"
+  },
+  {
    "path": "mods/kotlinforforge-5.13.0-all.jar",
    "sha1": "b1d5563f4e3db9ec4a4a2b371560aa171d6de237",
    "size": 7364729,
    "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar"
   },
   {
+   "path": "mods/mrpg-lib-neoforge-2.8.4-1.21.1.jar",
+   "sha1": "2b54a029df1a7f4a20e4e66c5e7e115761ff93e6",
+   "size": 2477840,
+   "url": "https://cdn.modrinth.com/data/Wkc3lwHo/versions/xKCPgUwd/mrpg-lib-neoforge-2.8.4%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/paladins-neoforge-3.1.3+1.21.1.jar",
+   "sha1": "4b322b6501b448e74ffded3b6a3aeb0376cceb16",
+   "size": 3115770,
+   "url": "https://cdn.modrinth.com/data/FxXkHaLe/versions/7oCw7txX/paladins-neoforge-3.1.3%2B1.21.1.jar"
+  },
+  {
    "path": "mods/player-animation-lib-forge-2.0.4+1.21.1.jar",
    "sha1": "05be8ddcc78532b9a5520c718edc6c971cd0057c",
    "size": 203149,
    "url": "https://cdn.modrinth.com/data/gedNE4y2/versions/HJZB6bmA/player-animation-lib-forge-2.0.4%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/puffish_skills-0.19.2-1.21-neoforge.jar",
+   "sha1": "e7439fa56036bfacf228269b8b89f10cbbba13fd",
+   "size": 652840,
+   "url": "https://cdn.modrinth.com/data/hqQqvaa4/versions/8tfcI2wU/puffish_skills-0.19.2-1.21-neoforge.jar"
+  },
+  {
+   "path": "mods/ranged_weapon_api-neoforge-3.0.0+1.21.1.jar",
+   "sha1": "74a47fd693e7eb45d9fc0fe8e9058c5d02e610b2",
+   "size": 163099,
+   "url": "https://cdn.modrinth.com/data/AqaIIO6D/versions/WxNYN3Zh/ranged_weapon_api-neoforge-3.0.0%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/relics-neoforge-1.4.0+1.21.1.jar",
+   "sha1": "e02cba906f47f110e37d066f2dc2b2db095abbe9",
+   "size": 2183371,
+   "url": "https://cdn.modrinth.com/data/BDQucwF0/versions/O6zfkTwx/relics-neoforge-1.4.0%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/rogues-neoforge-3.1.3+1.21.1.jar",
+   "sha1": "3d1071bc13298dba6142b7c39395e9bb73cca100",
+   "size": 1751945,
+   "url": "https://cdn.modrinth.com/data/3MKqoGuP/versions/WxwS7HDW/rogues-neoforge-3.1.3%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/runes-neoforge-1.3.2+1.21.1.jar",
+   "sha1": "9eb165234592574db6d57cc6deb6d252f822e53e",
+   "size": 329875,
+   "url": "https://cdn.modrinth.com/data/lP9Yrr1E/versions/Br4oP4M6/runes-neoforge-1.3.2%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/shield_api-neoforge-2.2.0.jar",
+   "sha1": "dfbb73a2a92bac5c06f6b0a747a6660a3e04ed0b",
+   "size": 45428,
+   "url": "https://cdn.modrinth.com/data/y9clIFY4/versions/fgK2cNYi/shield_api-neoforge-2.2.0.jar"
   },
   {
    "path": "mods/simplyswords-neoforge-1.70.2-1.21.1.jar",
@@ -72,6 +192,36 @@
    "sha1": "6227453d5b628b1009d6ec516a0da5b588849744",
    "size": 5512986,
    "url": "https://cdn.modrinth.com/data/6avVoBVB/versions/Zb6dytvm/SimplyTooltips-neoforge-0.1.5.jar"
+  },
+  {
+   "path": "mods/skill_tree-neoforge-1.6.1+1.21.1.jar",
+   "sha1": "6a013f49bb59efbf4c5174ed130dcdd55ba5250f",
+   "size": 2964225,
+   "url": "https://cdn.modrinth.com/data/PjDhruSC/versions/Vr94BeiF/skill_tree-neoforge-1.6.1%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/spell_engine-neoforge-1.10.9+1.21.1.jar",
+   "sha1": "f0523fed97f6d9a2cbad86a76ae68d02edae702d",
+   "size": 4629624,
+   "url": "https://cdn.modrinth.com/data/XvoWJaA2/versions/IYoY9AHA/spell_engine-neoforge-1.10.9%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/spell_power-neoforge-1.6.0+1.21.1.jar",
+   "sha1": "29a1f6bf29db1868b3b22f3a8cf287b26a429ab2",
+   "size": 222955,
+   "url": "https://cdn.modrinth.com/data/8ooWzSQP/versions/RFCD8Aio/spell_power-neoforge-1.6.0%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/structure_pool_api-neoforge-1.2.1+1.21.1.jar",
+   "sha1": "5150191b29de8462705e5aa715c2554a5744dc7b",
+   "size": 140459,
+   "url": "https://cdn.modrinth.com/data/LrYZi08Q/versions/kdWVYKdx/structure_pool_api-neoforge-1.2.1%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/wizards-neoforge-3.1.3+1.21.1.jar",
+   "sha1": "be5513169318245e03a21a6e769ce347a4669bf4",
+   "size": 4519814,
+   "url": "https://cdn.modrinth.com/data/NkGaQMDA/versions/lxbf57N2/wizards-neoforge-3.1.3%2B1.21.1.jar"
   }
  ]
 }
