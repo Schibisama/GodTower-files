@@ -1,5 +1,5 @@
 {
- "version": "2026-12-06T14:09:09.389Z",
+ "version": "2026-12-06T14:28:28.858Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -34,9 +34,9 @@
    "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar"
   },
   {
-   "path": "mods/armes-0.12.0.jar",
-   "sha1": "cac19199a4900e46c7bf6760923d4de473d287e0",
-   "size": 664784
+   "path": "mods/armes-0.12.1.jar",
+   "sha1": "0c09752c641a9378c6fd128eda4f914ed8aca9f0",
+   "size": 667414
   },
   {
    "path": "mods/armor_model_api-neoforge-1.1.0+1.21.1.jar",
@@ -62,9 +62,9 @@
    "url": "https://cdn.modrinth.com/data/8hqOZzxM/versions/W5IDK0rr/berserker_rpg-neoforge-3.2.1%2B1.21.1.jar"
   },
   {
-   "path": "mods/bestiaire-0.63.1.jar",
-   "sha1": "a7e90d8e86ebc1eba9272718620281a3a4e0f204",
-   "size": 8287542
+   "path": "mods/bestiaire-0.63.2.jar",
+   "sha1": "1419c0d5f2bc7bdf23441506b74fecb794ba9135",
+   "size": 8287551
   },
   {
    "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
