@@ -1,5 +1,5 @@
 {
- "version": "2026-12-06T01:51:14.561Z",
+ "version": "2026-12-06T14:09:09.389Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -34,9 +34,9 @@
    "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar"
   },
   {
-   "path": "mods/armes-0.11.0.jar",
-   "sha1": "7e8bc2491005e9e71ae84223b3f23f08dd36a79a",
-   "size": 650778
+   "path": "mods/armes-0.12.0.jar",
+   "sha1": "cac19199a4900e46c7bf6760923d4de473d287e0",
+   "size": 664784
   },
   {
    "path": "mods/armor_model_api-neoforge-1.1.0+1.21.1.jar",
@@ -51,9 +51,9 @@
    "url": "https://cdn.modrinth.com/data/kL7Bjgmw/versions/MEzXuDMf/bards_rpg-neoforge-1.2.2-1.21.1.jar"
   },
   {
-   "path": "mods/bendy-lib-neoforge-5.0.0.jar",
-   "sha1": "dce48ae8e3ec8efccc4dbd0c9bbe48f48b8808f7",
-   "size": 35619
+   "path": "mods/bendy-lib-neoforge-5.1.0.jar",
+   "sha1": "34446b2affa4863f46c401d6024843e0dcaa0adf",
+   "size": 37762
   },
   {
    "path": "mods/berserker_rpg-neoforge-3.2.1-1.21.1.jar",
