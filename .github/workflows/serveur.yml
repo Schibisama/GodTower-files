@@ -6,9 +6,11 @@ name: Envoyer les mods au serveur
 on:
   push:
     branches: [main]
-    paths: ['client/mods/**']
+    paths: ['client/mods/**', '.github/workflows/serveur.yml']
   workflow_dispatch:
 concurrency: serveur
+permissions:
+  contents: write
 jobs:
   envoi:
     runs-on: ubuntu-latest
@@ -21,28 +23,42 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Envoi
+        shell: bash
         run: |
-          if [ -z "$HOTE" ] || [ -z "$UTIL" ] || [ -z "$LFTP_PASSWORD" ]; then
-            echo "Secrets SFTP absents : rien n'est envoye."; exit 0
-          fi
-          sudo apt-get install -y -qq lftp > /dev/null
-          ouvrir="set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; cd $DOSSIER"
-          nouveaux=""
-          for f in client/mods/armes-*.jar client/mods/bestiaire-*.jar; do
-            [ -f "$f" ] && nouveaux="$nouveaux $(basename "$f")"
-          done
-          echo "A envoyer :$nouveaux"
-          # 1) envoyer les nouveaux jars
-          cmds="$ouvrir"
-          for n in $nouveaux; do cmds="$cmds; put client/mods/$n -o $n"; done
-          lftp -c "$cmds"
-          # 2) retirer les anciennes versions de nos mods
-          liste=$(lftp -c "$ouvrir; cls -1" | tr -d '\r')
-          cmds="$ouvrir"; vieux=""
-          for r in $liste; do
-            case "$r" in armes-*.jar|bestiaire-*.jar)
-              case " $nouveaux " in *" $r "*) ;; *) vieux="$vieux $r"; cmds="$cmds; rm $r";; esac;;
-            esac
-          done
-          if [ -n "$vieux" ]; then echo "Retires :$vieux"; lftp -c "$cmds"; fi
-          echo "Dossier mods du serveur :"; lftp -c "$ouvrir; cls -1"
+          set -o pipefail
+          {
+            if [ -z "$HOTE" ] || [ -z "$UTIL" ] || [ -z "$LFTP_PASSWORD" ]; then
+              echo "Secrets SFTP absents : rien n'est envoye."; exit 0
+            fi
+            sudo apt-get install -y -qq lftp > /dev/null
+            ouvrir="set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; cd $DOSSIER"
+            nouveaux=""
+            for f in client/mods/armes-*.jar client/mods/bestiaire-*.jar; do
+              [ -f "$f" ] && nouveaux="$nouveaux $(basename "$f")"
+            done
+            echo "A envoyer :$nouveaux"
+            # 1) envoyer les nouveaux jars
+            cmds="$ouvrir"
+            for n in $nouveaux; do cmds="$cmds; put client/mods/$n -o $n"; done
+            lftp -c "$cmds"
+            # 2) retirer les anciennes versions de nos mods
+            liste=$(lftp -c "$ouvrir; cls -1" | tr -d '\r')
+            cmds="$ouvrir"; vieux=""
+            for r in $liste; do
+              case "$r" in armes-*.jar|bestiaire-*.jar)
+                case " $nouveaux " in *" $r "*) ;; *) vieux="$vieux $r"; cmds="$cmds; rm $r";; esac;;
+              esac
+            done
+            if [ -n "$vieux" ]; then echo "Retires :$vieux"; lftp -c "$cmds"; fi
+            echo "Dossier mods du serveur :"; lftp -c "$ouvrir; cls -1"
+          } 2>&1 | tee /tmp/journal.txt
+      - name: Journal dans le depot
+        if: always()
+        run: |
+          { echo "Envoi du $(date -u '+%d/%m/%Y %H:%M') UTC ($GITHUB_SHA)"; cat /tmp/journal.txt 2>/dev/null; } > journal_serveur.txt
+          for v in "$HOTE" "$UTIL" "$LFTP_PASSWORD"; do [ -n "$v" ] && sed -i "s|$v|***|g" journal_serveur.txt; done
+          git config user.name "godtower-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add journal_serveur.txt
+          git commit -qm "Journal d'envoi au serveur" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
