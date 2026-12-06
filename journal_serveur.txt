@@ -1,4 +1,4 @@
-Envoi du 06/12/2026 23:46 UTC (db35b8dd0d1e7553b6704dabb47b760d48cb1e43)
+Envoi du 06/12/2026 23:49 UTC (c04cbcb27901ffb709fa5343b165a1742a906923)
 
 Running kernel seems to be up-to-date.
 
@@ -52,3 +52,4 @@ spell_power-neoforge-1.6.0+1.21.1.jar
 structure_pool_api-neoforge-1.2.1+1.21.1.jar
 travelers_lantern-0.4.1-1.21.1-neoforge.jar
 wizards-neoforge-3.1.3+1.21.1.jar
+Pas de cle API : pas de redemarrage.
