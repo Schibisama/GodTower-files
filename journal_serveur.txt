@@ -1,17 +1,4 @@
-Envoi du 06/12/2026 23:49 UTC (c04cbcb27901ffb709fa5343b165a1742a906923)
-
-Running kernel seems to be up-to-date.
-
-Restarting services...
-
-Service restarts being deferred:
- systemctl restart hosted-compute-agent.service
-
-No containers need to be restarted.
-
-No user sessions are running outdated binaries.
-
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Envoi du 06/12/2026 23:54 UTC (0f76640587faf341bef5c802ba08a7d6202b7fa9)
 A envoyer : armes-0.14.6.jar bestiaire-0.66.4.jar
 Dossier mods du serveur :
 SimplyTooltips-neoforge-0.1.5.jar
@@ -52,4 +39,33 @@ spell_power-neoforge-1.6.0+1.21.1.jar
 structure_pool_api-neoforge-1.2.1+1.21.1.jar
 travelers_lantern-0.4.1-1.21.1-neoforge.jar
 wizards-neoforge-3.1.3+1.21.1.jar
-Pas de cle API : pas de redemarrage.
+Redemarrage via https://api.minestrator.com (cle brute) : HTTP 405 <html>
+<head><title>405 Not Allowed</title></head>
+<body>
+<center><h1>405 Not Allowed</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+Redemarrage via https://api.minestrator.com (cle base64) : HTTP 405 <html>
+<head><title>405 Not Allowed</title></head>
+<body>
+<center><h1>405 Not Allowed</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+Redemarrage via https://api.minestrator.com/v1 (cle brute) : HTTP 405 <html>
+<head><title>405 Not Allowed</title></head>
+<body>
+<center><h1>405 Not Allowed</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+Redemarrage via https://api.minestrator.com/v1 (cle base64) : HTTP 405 <html>
+<head><title>405 Not Allowed</title></head>
+<body>
+<center><h1>405 Not Allowed</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+Redemarrage via https://mine.sttr.io (cle brute) : HTTP 200 {"api":{"description":"Server - Actions - Send power action","endpoint":"\/server\/***\/poweraction","code":200}}
+Serveur redemarre.
