@@ -33,7 +33,7 @@ jobs:
             if [ -z "$HOTE" ] || [ -z "$UTIL" ] || [ -z "$LFTP_PASSWORD" ]; then
               echo "Secrets SFTP absents : rien n'est envoye."; exit 0
             fi
-            sudo apt-get install -y -qq lftp > /dev/null
+            sudo apt-get install -y -qq lftp > /dev/null 2>&1
             ouvrir="set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; cd $DOSSIER"
             nouveaux=""
             for f in client/mods/armes-*.jar client/mods/bestiaire-*.jar; do
