@@ -62,7 +62,7 @@ jobs:
           {
             if [ -z "$CLE" ] || [ -z "$SERVEUR" ]; then echo "Pas de cle API : pas de redemarrage."; exit 0; fi
             b64=$(printf %s "$CLE" | base64 -w0)
-            for base in https://api.minestrator.com https://api.minestrator.com/v1 https://mine.sttr.io; do
+            for base in https://mine.sttr.io https://api.minestrator.com; do
               for auth in brute base64; do
                 k="$CLE"; [ $auth = base64 ] && k="$b64"
                 code=$(curl -s -m 30 -o /tmp/rep.txt -w '%{http_code}' -X PUT "$base/server/$SERVEUR/poweraction" -H "Authorization: Bearer $k" -H 'Content-Type: application/json' -H 'Accept: application/json' -d '{"poweraction":"restart"}' || true)
