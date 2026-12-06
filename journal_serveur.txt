@@ -1,0 +1,54 @@
+Envoi du 06/12/2026 23:46 UTC (db35b8dd0d1e7553b6704dabb47b760d48cb1e43)
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+A envoyer : armes-0.14.6.jar bestiaire-0.66.4.jar
+Dossier mods du serveur :
+SimplyTooltips-neoforge-0.1.5.jar
+additional_rpg_jewelry-neoforge-2.4.0+1.21.1.jar
+archers-neoforge-3.1.3+1.21.1.jar
+archers_expansion-neoforge-2.2.2-1.21.1.jar
+architectury-13.0.12-neoforge.jar
+armes-0.14.6.jar
+armor_model_api-neoforge-1.1.0+1.21.1.jar
+bards_rpg-neoforge-1.2.2-1.21.1.jar
+bendy-lib-neoforge-5.1.0.jar
+berserker_rpg-neoforge-3.2.1-1.21.1.jar
+bestiaire-0.66.4.jar
+bettercombat-neoforge-2.4.0+1.21.1.jar
+bundle-api-neoforge-1.1.0.jar
+cloth-config-15.0.140-neoforge.jar
+critical_strike-neoforge-1.0.4+1.21.1.jar
+curios-neoforge-9.6.1-1.21.1.jar
+elemental_wizards_rpg-neoforge-3.2.3-1.21.1.jar
+forcemaster_rpg-neoforge-3.2.1-1.21.1.jar
+fzzy_config-0.7.7+fix1+1.21+neoforge.jar
+geckolib-neoforge-1.21.1-4.9.5.jar
+jewelry-neoforge-2.5.1+1.21.1.jar
+kotlinforforge-5.13.0-all.jar
+mrpg-lib-neoforge-2.8.4-1.21.1.jar
+paladins-neoforge-3.1.3+1.21.1.jar
+player-animation-lib-forge-2.0.4+1.21.1.jar
+puffish_skills-0.19.2-1.21-neoforge.jar
+ranged_weapon_api-neoforge-3.0.0+1.21.1.jar
+relics-neoforge-1.4.0+1.21.1.jar
+rogues-neoforge-3.1.3+1.21.1.jar
+runes-neoforge-1.3.2+1.21.1.jar
+shield_api-neoforge-2.2.0.jar
+simplyswords-neoforge-1.70.2-1.21.1.jar
+skill_tree-neoforge-1.6.1+1.21.1.jar
+spell_engine-neoforge-1.10.9+1.21.1.jar
+spell_power-neoforge-1.6.0+1.21.1.jar
+structure_pool_api-neoforge-1.2.1+1.21.1.jar
+travelers_lantern-0.4.1-1.21.1-neoforge.jar
+wizards-neoforge-3.1.3+1.21.1.jar
