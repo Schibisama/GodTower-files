@@ -2,6 +2,7 @@ name: Envoyer les mods au serveur
 # Envoie nos mods (armes, bestiaire) dans le dossier mods/ du serveur Minestrator par SFTP,
 # et y retire leurs anciennes versions. bendy-lib n'y va pas (mod côté client seulement).
 # Secrets du dépôt : SFTP_HOTE, SFTP_PORT, SFTP_UTILISATEUR, SFTP_MOT_DE_PASSE.
+# Redemarrage apres l'envoi : secrets MINESTRATOR_CLE (cle API du panel) et MINESTRATOR_SERVEUR (numero du serveur).
 # Variable facultative : SFTP_DOSSIER (par défaut /mods).
 on:
   push:
@@ -20,6 +21,8 @@ jobs:
       UTIL: ${{ secrets.SFTP_UTILISATEUR }}
       LFTP_PASSWORD: ${{ secrets.SFTP_MOT_DE_PASSE }}
       DOSSIER: ${{ vars.SFTP_DOSSIER || '/mods' }}
+      CLE: ${{ secrets.MINESTRATOR_CLE }}
+      SERVEUR: ${{ secrets.MINESTRATOR_SERVEUR }}
     steps:
       - uses: actions/checkout@v4
       - name: Envoi
@@ -52,11 +55,28 @@ jobs:
             if [ -n "$vieux" ]; then echo "Retires :$vieux"; lftp -c "$cmds"; fi
             echo "Dossier mods du serveur :"; lftp -c "$ouvrir; cls -1"
           } 2>&1 | tee /tmp/journal.txt
+      - name: Redemarrage
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            if [ -z "$CLE" ] || [ -z "$SERVEUR" ]; then echo "Pas de cle API : pas de redemarrage."; exit 0; fi
+            b64=$(printf %s "$CLE" | base64 -w0)
+            for base in https://api.minestrator.com https://api.minestrator.com/v1 https://mine.sttr.io; do
+              for auth in brute base64; do
+                k="$CLE"; [ $auth = base64 ] && k="$b64"
+                code=$(curl -s -m 30 -o /tmp/rep.txt -w '%{http_code}' -X PUT "$base/server/$SERVEUR/poweraction" -H "Authorization: Bearer $k" -H 'Content-Type: application/json' -H 'Accept: application/json' -d '{"poweraction":"restart"}' || true)
+                echo "Redemarrage via $base (cle $auth) : HTTP $code $(head -c 300 /tmp/rep.txt 2>/dev/null)"
+                case "$code" in 2*) echo "Serveur redemarre."; exit 0;; esac
+              done
+            done
+            echo "Redemarrage impossible."; exit 1
+          } 2>&1 | tee -a /tmp/journal.txt
       - name: Journal dans le depot
         if: always()
         run: |
           { echo "Envoi du $(date -u '+%d/%m/%Y %H:%M') UTC ($GITHUB_SHA)"; cat /tmp/journal.txt 2>/dev/null; } > journal_serveur.txt
-          for v in "$HOTE" "$UTIL" "$LFTP_PASSWORD"; do [ -n "$v" ] && sed -i "s|$v|***|g" journal_serveur.txt; done
+          for v in "$HOTE" "$UTIL" "$LFTP_PASSWORD" "$CLE" "$SERVEUR" "$(printf %s "$CLE" | base64 -w0)"; do [ -n "$v" ] && sed -i "s|$v|***|g" journal_serveur.txt; done
           git config user.name "godtower-bot"
           git config user.email "bot@users.noreply.github.com"
           git add journal_serveur.txt
