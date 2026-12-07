@@ -1,12 +1,13 @@
-Envoi du 06/12/2026 23:54 UTC (0f76640587faf341bef5c802ba08a7d6202b7fa9)
-A envoyer : armes-0.14.6.jar bestiaire-0.66.4.jar
+Envoi du 07/12/2026 00:12 UTC (fa60eddf4a8cbde13d97e17a50e2609933d58b39)
+A envoyer : armes-0.14.7.jar bestiaire-0.66.4.jar
+Retires : armes-0.14.6.jar
 Dossier mods du serveur :
 SimplyTooltips-neoforge-0.1.5.jar
 additional_rpg_jewelry-neoforge-2.4.0+1.21.1.jar
 archers-neoforge-3.1.3+1.21.1.jar
 archers_expansion-neoforge-2.2.2-1.21.1.jar
 architectury-13.0.12-neoforge.jar
-armes-0.14.6.jar
+armes-0.14.7.jar
 armor_model_api-neoforge-1.1.0+1.21.1.jar
 bards_rpg-neoforge-1.2.2-1.21.1.jar
 bendy-lib-neoforge-5.1.0.jar
@@ -39,33 +40,5 @@ spell_power-neoforge-1.6.0+1.21.1.jar
 structure_pool_api-neoforge-1.2.1+1.21.1.jar
 travelers_lantern-0.4.1-1.21.1-neoforge.jar
 wizards-neoforge-3.1.3+1.21.1.jar
-Redemarrage via https://api.minestrator.com (cle brute) : HTTP 405 <html>
-<head><title>405 Not Allowed</title></head>
-<body>
-<center><h1>405 Not Allowed</h1></center>
-<hr><center>nginx</center>
-</body>
-</html>
-Redemarrage via https://api.minestrator.com (cle base64) : HTTP 405 <html>
-<head><title>405 Not Allowed</title></head>
-<body>
-<center><h1>405 Not Allowed</h1></center>
-<hr><center>nginx</center>
-</body>
-</html>
-Redemarrage via https://api.minestrator.com/v1 (cle brute) : HTTP 405 <html>
-<head><title>405 Not Allowed</title></head>
-<body>
-<center><h1>405 Not Allowed</h1></center>
-<hr><center>nginx</center>
-</body>
-</html>
-Redemarrage via https://api.minestrator.com/v1 (cle base64) : HTTP 405 <html>
-<head><title>405 Not Allowed</title></head>
-<body>
-<center><h1>405 Not Allowed</h1></center>
-<hr><center>nginx</center>
-</body>
-</html>
 Redemarrage via https://mine.sttr.io (cle brute) : HTTP 200 {"api":{"description":"Server - Actions - Send power action","endpoint":"\/server\/***\/poweraction","code":200}}
 Serveur redemarre.
