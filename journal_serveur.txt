@@ -1,13 +1,13 @@
-Envoi du 07/12/2026 18:02 UTC (c9332dc1ea9281f8e3b6cad49f63565a2fa5f398)
-A envoyer : armes-0.14.14.jar bestiaire-0.66.7.jar
-Retires : armes-0.14.13.jar
+Envoi du 07/12/2026 18:57 UTC (51402136e85b0c3ecb7436a5e4cc7126cbe675b9)
+A envoyer : armes-0.14.15.jar bestiaire-0.66.7.jar
+Retires : armes-0.14.14.jar
 Dossier mods du serveur :
 SimplyTooltips-neoforge-0.1.5.jar
 additional_rpg_jewelry-neoforge-2.4.0+1.21.1.jar
 archers-neoforge-3.1.3+1.21.1.jar
 archers_expansion-neoforge-2.2.2-1.21.1.jar
 architectury-13.0.12-neoforge.jar
-armes-0.14.14.jar
+armes-0.14.15.jar
 armor_model_api-neoforge-1.1.0+1.21.1.jar
 bards_rpg-neoforge-1.2.2-1.21.1.jar
 bendy-lib-neoforge-5.1.0.jar
