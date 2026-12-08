@@ -1,5 +1,5 @@
 {
- "version": "2026-12-08T03:05:25.762Z",
+ "version": "2026-12-08T03:19:45.567Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -14,6 +14,11 @@
    "sha1": "6b9e7cacb13dcbc0b0d8475ada71bd7d6277590b",
    "size": 271165,
    "url": "https://cdn.modrinth.com/data/rULzJh3O/versions/4BPWOOc1/additional_rpg_jewelry-neoforge-2.4.0%2B1.21.1.jar"
+  },
+  {
+   "path": "mods/alcocraft-1.3.3-mc1.21.1-neoforge.jar",
+   "sha1": "37a8cf42162abe99a3cf736586e5ed1eff32b7f7",
+   "size": 445692
   },
   {
    "path": "mods/archers_expansion-neoforge-2.2.2-1.21.1.jar",
