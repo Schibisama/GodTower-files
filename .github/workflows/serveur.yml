@@ -36,7 +36,7 @@ jobs:
             sudo apt-get install -y -qq lftp > /dev/null 2>&1
             ouvrir="set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; cd $DOSSIER"
             nouveaux=""
-            for f in client/mods/armes-*.jar client/mods/bestiaire-*.jar; do
+            for f in client/mods/armes-*.jar client/mods/bestiaire-*.jar client/mods/FarmersDelight-*.jar; do
               [ -f "$f" ] && nouveaux="$nouveaux $(basename "$f")"
             done
             echo "A envoyer :$nouveaux"
@@ -48,7 +48,7 @@ jobs:
             liste=$(lftp -c "$ouvrir; cls -1" | tr -d '\r')
             cmds="$ouvrir"; vieux=""
             for r in $liste; do
-              case "$r" in armes-*.jar|bestiaire-*.jar)
+              case "$r" in armes-*.jar|bestiaire-*.jar|FarmersDelight-*.jar)
                 case " $nouveaux " in *" $r "*) ;; *) vieux="$vieux $r"; cmds="$cmds; rm $r";; esac;;
               esac
             done
