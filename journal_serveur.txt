@@ -1,6 +1,6 @@
-Envoi du 08/12/2026 04:07 UTC (bc7ebcc66c65bb3e515e247e76e383c421ee8791)
-A envoyer : armes-0.14.27.jar bestiaire-0.68.0.jar FarmersDelight-1.21.1-1.3.4.jar alcocraft-1.3.3-mc1.21.1-neoforge.jar
-Retires : bestiaire-0.67.0.jar
+Envoi du 08/12/2026 11:21 UTC (fc2517d7e7002c2240f0bde191908860f8ee6914)
+A envoyer : armes-0.14.28.jar bestiaire-0.69.0.jar FarmersDelight-1.21.1-1.3.4.jar alcocraft-1.3.3-mc1.21.1-neoforge.jar
+Retires : armes-0.14.27.jar bestiaire-0.68.0.jar
 Dossier mods du serveur :
 FarmersDelight-1.21.1-1.3.4.jar
 SimplyTooltips-neoforge-0.1.5.jar
@@ -9,12 +9,12 @@ alcocraft-1.3.3-mc1.21.1-neoforge.jar
 archers-neoforge-3.1.3+1.21.1.jar
 archers_expansion-neoforge-2.2.2-1.21.1.jar
 architectury-13.0.12-neoforge.jar
-armes-0.14.27.jar
+armes-0.14.28.jar
 armor_model_api-neoforge-1.1.0+1.21.1.jar
 bards_rpg-neoforge-1.2.2-1.21.1.jar
 bendy-lib-neoforge-5.1.0.jar
 berserker_rpg-neoforge-3.2.1-1.21.1.jar
-bestiaire-0.68.0.jar
+bestiaire-0.69.0.jar
 bettercombat-neoforge-2.4.0+1.21.1.jar
 bundle-api-neoforge-1.1.0.jar
 cloth-config-15.0.140-neoforge.jar
