@@ -1,5 +1,5 @@
 {
- "version": "2026-12-08T01:42:54.833Z",
+ "version": "2026-12-08T01:56:46.616Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -34,9 +34,9 @@
    "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar"
   },
   {
-   "path": "mods/armes-0.14.18.jar",
-   "sha1": "85159f767627d6e4f880dc136767e6ec38d9bd4a",
-   "size": 819806
+   "path": "mods/armes-0.14.19.jar",
+   "sha1": "b74c0ed6d792c98fd08240c9b6148d1398bff851",
+   "size": 818755
   },
   {
    "path": "mods/armor_model_api-neoforge-1.1.0+1.21.1.jar",
