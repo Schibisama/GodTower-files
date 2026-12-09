@@ -1,7 +1,7 @@
 name: Envoyer les mods au serveur
 # Envoie nos mods (armes, bestiaire) dans le dossier mods/ du serveur Minestrator par SFTP,
 # et y retire leurs anciennes versions. bendy-lib n'y va pas (mod côté client seulement).
-# Secrets du dépôt : SFTP_HOTE, SFTP_PORT, SFTP_UTILISATEUR, SFTP_MOT_DE_PASSE.
+# Secrets du dépôt : SFTP_HOTE, SFTP_PORT, SFTP_UTILISATEUR, SFTP_MOT_DE_PASSE, et SFTP_EMPREINTE (ligne known_hosts du serveur, facultative mais conseillée).
 # Redemarrage apres l'envoi : secrets MINESTRATOR_CLE (cle API du panel) et MINESTRATOR_SERVEUR (numero du serveur).
 # Variable facultative : SFTP_DOSSIER (par défaut /mods).
 on:
@@ -23,6 +23,7 @@ jobs:
       DOSSIER: ${{ vars.SFTP_DOSSIER || '/mods' }}
       CLE: ${{ secrets.MINESTRATOR_CLE }}
       SERVEUR: ${{ secrets.MINESTRATOR_SERVEUR }}
+      EMPREINTE: ${{ secrets.SFTP_EMPREINTE }}
     steps:
       - uses: actions/checkout@v4
       - name: Envoi
@@ -34,7 +35,16 @@ jobs:
               echo "Secrets SFTP absents : rien n'est envoye."; exit 0
             fi
             sudo apt-get install -y -qq lftp > /dev/null 2>&1
-            ouvrir="set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; cd $DOSSIER"
+            # Empreinte SSH du serveur (secret SFTP_EMPREINTE = ligne known_hosts, ex. "[hote]:port ssh-ed25519 AAAA...") :
+            # si elle est fournie, l'hote est verifie ; sinon il est accepte tel quel (premiere connexion).
+            if [ -n "$EMPREINTE" ]; then
+              mkdir -p ~/.ssh && printf '%s\n' "$EMPREINTE" > ~/.ssh/known_hosts && chmod 600 ~/.ssh/known_hosts
+              confirm="set sftp:auto-confirm no"
+            else
+              echo "Secret SFTP_EMPREINTE absent : hote SFTP accepte sans verification."
+              confirm="set sftp:auto-confirm yes"
+            fi
+            ouvrir="$confirm; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; cd $DOSSIER"
             nouveaux=""
             for f in client/mods/armes-*.jar client/mods/bestiaire-*.jar client/mods/FarmersDelight-*.jar client/mods/alcocraft-*.jar; do
               [ -f "$f" ] && nouveaux="$nouveaux $(basename "$f")"
@@ -76,7 +86,9 @@ jobs:
         if: always()
         run: |
           { echo "Envoi du $(date -u '+%d/%m/%Y %H:%M') UTC ($GITHUB_SHA)"; cat /tmp/journal.txt 2>/dev/null; } > journal_serveur.txt
-          for v in "$HOTE" "$UTIL" "$LFTP_PASSWORD" "$CLE" "$SERVEUR" "$(printf %s "$CLE" | base64 -w0)"; do [ -n "$v" ] && sed -i "s|$v|***|g" journal_serveur.txt; done
+          for v in "$HOTE" "$UTIL" "$LFTP_PASSWORD" "$CLE" "$SERVEUR" "$EMPREINTE" "$(printf %s "$CLE" | base64 -w0)"; do
+            [ -n "$v" ] && V="$v" perl -pi -e 's/\Q$ENV{V}\E/***/g' journal_serveur.txt       # remplacement litteral (un secret avec | ou . ne casse plus le masquage)
+          done
           git config user.name "godtower-bot"
           git config user.email "bot@users.noreply.github.com"
           git add journal_serveur.txt
