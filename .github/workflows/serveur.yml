@@ -42,6 +42,7 @@ jobs:
               confirm="set sftp:auto-confirm no"
             else
               echo "Secret SFTP_EMPREINTE absent : hote SFTP accepte sans verification."
+              echo "Ligne a mettre dans le secret SFTP_EMPREINTE :"; ssh-keyscan -p "${PORT:-22}" -t ed25519 "$HOTE" 2>/dev/null | sed 's/^[^ ]* /[HOTE]:PORT /'
               confirm="set sftp:auto-confirm yes"
             fi
             ouvrir="$confirm; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; cd $DOSSIER"
