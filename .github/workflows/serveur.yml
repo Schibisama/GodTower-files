@@ -1,7 +1,7 @@
 name: Envoyer les mods au serveur
 # Envoie nos mods (armes, bestiaire) dans le dossier mods/ du serveur Minestrator par SFTP,
 # et y retire leurs anciennes versions. bendy-lib n'y va pas (mod côté client seulement).
-# Secrets du dépôt : SFTP_HOTE, SFTP_PORT, SFTP_UTILISATEUR, SFTP_MOT_DE_PASSE, et SFTP_EMPREINTE (ligne known_hosts du serveur, facultative mais conseillée).
+# Secrets du dépôt : SFTP_HOTE, SFTP_PORT, SFTP_UTILISATEUR, SFTP_MOT_DE_PASSE, et SFTP_EMPREINTE (ligne known_hosts du serveur, conseillée).
 # Redemarrage apres l'envoi : secrets MINESTRATOR_CLE (cle API du panel) et MINESTRATOR_SERVEUR (numero du serveur).
 # Variable facultative : SFTP_DOSSIER (par défaut /mods).
 on:
