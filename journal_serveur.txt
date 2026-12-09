@@ -1,7 +1,47 @@
-Envoi du 09/12/2026 16:18 UTC (f875d61d5228dd280cfa8983d0d03612cfbaf898)
+Envoi du 09/12/2026 16:20 UTC (5827c0e46a6390560b1d1cce991c312006139985)
+Empreinte SFTP : 1 cle(s) lue(s) dans le secret, correspond au serveur : oui
 A envoyer : armes-0.16.3.jar bestiaire-0.73.2.jar FarmersDelight-1.21.1-1.3.4.jar alcocraft-1.3.3-mc1.21.1-neoforge.jar
-cd: Fatal error: Host key verification failed.
-put: client/mods/armes-0.16.3.jar: Fatal error: Host key verification failed.
-put: client/mods/bestiaire-0.73.2.jar: Fatal error: Host key verification failed.
-put: client/mods/FarmersDelight-1.21.1-1.3.4.jar: Fatal error: Host key verification failed.
-put: client/mods/alcocraft-1.3.3-mc1.21.1-neoforge.jar: Fatal error: Host key verification failed.
+Retires : bestiaire-0.73.1.jar
+Dossier mods du serveur :
+FarmersDelight-1.21.1-1.3.4.jar
+SimplyTooltips-neoforge-0.1.5.jar
+additional_rpg_jewelry-neoforge-2.4.0+1.21.1.jar
+alcocraft-1.3.3-mc1.21.1-neoforge.jar
+archers-neoforge-3.1.3+1.21.1.jar
+archers_expansion-neoforge-2.2.2-1.21.1.jar
+architectury-13.0.12-neoforge.jar
+armes-0.16.3.jar
+armor_model_api-neoforge-1.1.0+1.21.1.jar
+bards_rpg-neoforge-1.2.2-1.21.1.jar
+bendy-lib-neoforge-5.1.0.jar
+berserker_rpg-neoforge-3.2.1-1.21.1.jar
+bestiaire-0.73.2.jar
+bettercombat-neoforge-2.4.0+1.21.1.jar
+bundle-api-neoforge-1.1.0.jar
+cloth-config-15.0.140-neoforge.jar
+critical_strike-neoforge-1.0.4+1.21.1.jar
+curios-neoforge-9.6.1-1.21.1.jar
+elemental_wizards_rpg-neoforge-3.2.3-1.21.1.jar
+forcemaster_rpg-neoforge-3.2.1-1.21.1.jar
+fzzy_config-0.7.7+fix1+1.21+neoforge.jar
+geckolib-neoforge-1.21.1-4.9.5.jar
+jewelry-neoforge-2.5.1+1.21.1.jar
+kotlinforforge-5.13.0-all.jar
+mrpg-lib-neoforge-2.8.4-1.21.1.jar
+paladins-neoforge-3.1.3+1.21.1.jar
+player-animation-lib-forge-2.0.4+1.21.1.jar
+puffish_skills-0.19.2-1.21-neoforge.jar
+ranged_weapon_api-neoforge-3.0.0+1.21.1.jar
+relics-neoforge-1.4.0+1.21.1.jar
+rogues-neoforge-3.1.3+1.21.1.jar
+runes-neoforge-1.3.2+1.21.1.jar
+shield_api-neoforge-2.2.0.jar
+simplyswords-neoforge-1.70.2-1.21.1.jar
+skill_tree-neoforge-1.6.1+1.21.1.jar
+spell_engine-neoforge-1.10.9+1.21.1.jar
+spell_power-neoforge-1.6.0+1.21.1.jar
+structure_pool_api-neoforge-1.2.1+1.21.1.jar
+travelers_lantern-0.4.1-1.21.1-neoforge.jar
+wizards-neoforge-3.1.3+1.21.1.jar
+Redemarrage via https://mine.sttr.io (cle brute) : HTTP 200 {"api":{"description":"Server - Actions - Send power action","endpoint":"\/server\/***\/poweraction","code":200}}
+Serveur redemarre.
