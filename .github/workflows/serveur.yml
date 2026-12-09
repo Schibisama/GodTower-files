@@ -38,8 +38,18 @@ jobs:
             # Empreinte SSH du serveur (secret SFTP_EMPREINTE = ligne known_hosts, ex. "[hote]:port ssh-ed25519 AAAA...") :
             # si elle est fournie, l'hote est verifie ; sinon il est accepte tel quel (premiere connexion).
             if [ -n "$EMPREINTE" ]; then
-              mkdir -p ~/.ssh && printf '%s\n' "$EMPREINTE" > ~/.ssh/known_hosts && chmod 600 ~/.ssh/known_hosts
-              confirm="set sftp:auto-confirm no"
+              # seule la cle (type + valeur) est gardee ; le nom d'hote est reecrit (un "[HOTE]:PORT" mal recopie faisait echouer la verification)
+              if [ "${PORT:-22}" = "22" ]; then nom="$HOTE"; else nom="[$HOTE]:$PORT"; fi
+              mkdir -p ~/.ssh
+              printf '%s\n' "$EMPREINTE" | grep -oE '(ssh-[a-z0-9-]+|ecdsa-sha2-[a-z0-9-]+) [A-Za-z0-9+/=]+' | sed "s|^|$nom |" > ~/.ssh/known_hosts
+              chmod 600 ~/.ssh/known_hosts
+              n=$(wc -l < ~/.ssh/known_hosts)
+              vu=$(ssh-keyscan -p "${PORT:-22}" "$HOTE" 2>/dev/null | grep -v '^#' | awk '{print $2" "$3}')
+              ok=0; [ -z "$vu" ] && ok=1   # scan impossible : lftp verifiera seul
+              while read -r t k; do printf '%s\n' "$vu" | grep -qF "$t $k" && ok=1; done < <(awk '{print $2" "$3}' ~/.ssh/known_hosts)
+              echo "Empreinte SFTP : $n cle(s) lue(s) dans le secret, correspond au serveur : $([ $ok = 1 ] && echo oui || echo NON)"
+              if [ "$ok" = 1 ]; then confirm="set sftp:auto-confirm no"
+              else echo "Empreinte differente : envoi annule (a corriger dans le secret SFTP_EMPREINTE)."; echo "Ligne attendue :"; ssh-keyscan -p "${PORT:-22}" "$HOTE" 2>/dev/null | grep -v '^#' | sed 's/^[^ ]* /[HOTE]:PORT /'; exit 1; fi
             else
               echo "Secret SFTP_EMPREINTE absent : hote SFTP accepte sans verification."
               echo "Ligne a mettre dans le secret SFTP_EMPREINTE :"; ssh-keyscan -p "${PORT:-22}" "$HOTE" 2>/dev/null | grep -v '^#' | sed 's/^[^ ]* /[HOTE]:PORT /'
