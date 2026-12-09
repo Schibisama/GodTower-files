@@ -1,7 +1,8 @@
-Envoi du 09/12/2026 16:20 UTC (5827c0e46a6390560b1d1cce991c312006139985)
+Envoi du 09/12/2026 16:56 UTC (ef6bb25fe7cd01de1815c2b6ca51a14c8cc0fd51)
 Empreinte SFTP : 1 cle(s) lue(s) dans le secret, correspond au serveur : oui
-A envoyer : armes-0.16.3.jar bestiaire-0.73.2.jar FarmersDelight-1.21.1-1.3.4.jar alcocraft-1.3.3-mc1.21.1-neoforge.jar
-Retires : bestiaire-0.73.1.jar
+A envoyer : armes-0.17.0.jar bestiaire-0.74.0.jar FarmersDelight-1.21.1-1.3.4.jar alcocraft-1.3.3-mc1.21.1-neoforge.jar
+Retires : armes-0.16.3.jar bestiaire-0.73.2.jar
+cd: Fatal error: max-retries exceeded (connect to host *** port 2022: Connection refused)
 Dossier mods du serveur :
 FarmersDelight-1.21.1-1.3.4.jar
 SimplyTooltips-neoforge-0.1.5.jar
@@ -11,11 +12,13 @@ archers-neoforge-3.1.3+1.21.1.jar
 archers_expansion-neoforge-2.2.2-1.21.1.jar
 architectury-13.0.12-neoforge.jar
 armes-0.16.3.jar
+armes-0.17.0.jar
 armor_model_api-neoforge-1.1.0+1.21.1.jar
 bards_rpg-neoforge-1.2.2-1.21.1.jar
 bendy-lib-neoforge-5.1.0.jar
 berserker_rpg-neoforge-3.2.1-1.21.1.jar
 bestiaire-0.73.2.jar
+bestiaire-0.74.0.jar
 bettercombat-neoforge-2.4.0+1.21.1.jar
 bundle-api-neoforge-1.1.0.jar
 cloth-config-15.0.140-neoforge.jar
