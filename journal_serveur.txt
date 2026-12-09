@@ -1,7 +1,6 @@
-Envoi du 09/12/2026 15:58 UTC (e1d8b5d880daeefc9da031a1aabf64aec79b3781)
+Envoi du 09/12/2026 15:59 UTC (fcf29ef0e95dea0f9cbb1074cd159cb3aa53422c)
 Secret SFTP_EMPREINTE absent : hote SFTP accepte sans verification.
 Ligne a mettre dans le secret SFTP_EMPREINTE :
-[HOTE]:PORT ***:2022 SSH-2.0-Go
 [HOTE]:PORT ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPBlt0bQ0sX62DBkyhny7rbqCxXFtdeqWFwDvYms34wo
 A envoyer : armes-0.16.3.jar bestiaire-0.73.1.jar FarmersDelight-1.21.1-1.3.4.jar alcocraft-1.3.3-mc1.21.1-neoforge.jar
 Dossier mods du serveur :
