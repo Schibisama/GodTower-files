@@ -71,6 +71,8 @@ jobs:
             for r in $liste; do
               case "$r" in armes-*.jar|bestiaire-*.jar|FarmersDelight-*.jar|alcocraft-*.jar)
                 case " $nouveaux " in *" $r "*) ;; *) vieux="$vieux $r"; cmds="$cmds; rm $r";; esac;;
+                # mods retirés du jeu (remplacés par le Bestiaire)
+                forcemaster_rpg-*.jar) vieux="$vieux $r"; cmds="$cmds; rm $r";;
               esac
             done
             if [ -n "$vieux" ]; then echo "Retires :$vieux"; lftp -c "$cmds"; fi
