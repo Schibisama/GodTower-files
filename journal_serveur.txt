@@ -1,7 +1,7 @@
-Envoi du 11/12/2026 00:06 UTC (db4c9effcf59d9bd68e93e4971467f93da9862e8)
+Envoi du 11/12/2026 00:17 UTC (522a9cdf7d1472038768e437e4142453297a029b)
 Empreinte SFTP : 1 cle(s) lue(s) dans le secret, correspond au serveur : oui
-A envoyer : armes-0.22.7.jar bestiaire-0.90.1.jar FarmersDelight-1.21.1-1.3.4.jar alcocraft-1.3.3-mc1.21.1-neoforge.jar
-Retires : bestiaire-0.90.0.jar
+A envoyer : armes-0.22.7.jar bestiaire-0.90.2.jar FarmersDelight-1.21.1-1.3.4.jar alcocraft-1.3.3-mc1.21.1-neoforge.jar
+Retires : bestiaire-0.90.1.jar
 Dossier mods du serveur :
 FarmersDelight-1.21.1-1.3.4.jar
 SimplyTooltips-neoforge-0.1.5.jar
@@ -15,7 +15,7 @@ armor_model_api-neoforge-1.1.0+1.21.1.jar
 bards_rpg-neoforge-1.2.2-1.21.1.jar
 bendy-lib-neoforge-5.1.0.jar
 berserker_rpg-neoforge-3.2.1-1.21.1.jar
-bestiaire-0.90.1.jar
+bestiaire-0.90.2.jar
 bettercombat-neoforge-2.4.0+1.21.1.jar
 bundle-api-neoforge-1.1.0.jar
 cloth-config-15.0.140-neoforge.jar
