@@ -1,7 +1,7 @@
-Envoi du 12/12/2026 21:27 UTC (adf99fbafb6d8f4e4ff9c197c4a14643213d0709)
+Envoi du 12/12/2026 21:31 UTC (2e9d2744aa68f21f9269d462821bd9257f1d3dfb)
 Empreinte SFTP : 1 cle(s) lue(s) dans le secret, correspond au serveur : oui
-A envoyer : armes-0.25.2.jar bestiaire-0.100.1.jar FarmersDelight-1.21.1-1.3.4.jar alcocraft-1.3.3-mc1.21.1-neoforge.jar
-Retires : armes-0.25.1.jar bestiaire-0.100.0.jar
+A envoyer : armes-0.25.3.jar bestiaire-0.100.1.jar FarmersDelight-1.21.1-1.3.4.jar alcocraft-1.3.3-mc1.21.1-neoforge.jar
+Retires : armes-0.25.2.jar
 Dossier mods du serveur :
 FarmersDelight-1.21.1-1.3.4.jar
 SimplyTooltips-neoforge-0.1.5.jar
@@ -10,7 +10,7 @@ alcocraft-1.3.3-mc1.21.1-neoforge.jar
 archers-neoforge-3.1.3+1.21.1.jar
 archers_expansion-neoforge-2.2.2-1.21.1.jar
 architectury-13.0.12-neoforge.jar
-armes-0.25.2.jar
+armes-0.25.3.jar
 armor_model_api-neoforge-1.1.0+1.21.1.jar
 bards_rpg-neoforge-1.2.2-1.21.1.jar
 bendy-lib-neoforge-5.1.0.jar
