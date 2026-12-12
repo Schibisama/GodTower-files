@@ -1,7 +1,7 @@
-Envoi du 12/12/2026 03:15 UTC (79706816a21eae51656a5feaebd48beac79b3c37)
+Envoi du 12/12/2026 03:48 UTC (cac5ff6f6f0f5bc06bc2c21659d5094eb50a22bb)
 Empreinte SFTP : 1 cle(s) lue(s) dans le secret, correspond au serveur : oui
-A envoyer : armes-0.23.6.jar bestiaire-0.98.3.jar FarmersDelight-1.21.1-1.3.4.jar alcocraft-1.3.3-mc1.21.1-neoforge.jar
-Retires : armes-0.23.5.jar bestiaire-0.98.2.jar
+A envoyer : armes-0.23.7.jar bestiaire-0.98.4.jar FarmersDelight-1.21.1-1.3.4.jar alcocraft-1.3.3-mc1.21.1-neoforge.jar
+Retires : armes-0.23.6.jar bestiaire-0.98.3.jar
 Dossier mods du serveur :
 FarmersDelight-1.21.1-1.3.4.jar
 SimplyTooltips-neoforge-0.1.5.jar
@@ -10,12 +10,12 @@ alcocraft-1.3.3-mc1.21.1-neoforge.jar
 archers-neoforge-3.1.3+1.21.1.jar
 archers_expansion-neoforge-2.2.2-1.21.1.jar
 architectury-13.0.12-neoforge.jar
-armes-0.23.6.jar
+armes-0.23.7.jar
 armor_model_api-neoforge-1.1.0+1.21.1.jar
 bards_rpg-neoforge-1.2.2-1.21.1.jar
 bendy-lib-neoforge-5.1.0.jar
 berserker_rpg-neoforge-3.2.1-1.21.1.jar
-bestiaire-0.98.3.jar
+bestiaire-0.98.4.jar
 bettercombat-neoforge-2.4.0+1.21.1.jar
 bundle-api-neoforge-1.1.0.jar
 cloth-config-15.0.140-neoforge.jar
@@ -42,5 +42,5 @@ spell_power-neoforge-1.6.0+1.21.1.jar
 structure_pool_api-neoforge-1.2.1+1.21.1.jar
 travelers_lantern-0.4.1-1.21.1-neoforge.jar
 wizards-neoforge-3.1.3+1.21.1.jar
-Redemarrage via https://mine.sttr.io (cle brute) : HTTP 200 {"api":{"description":"Server - Actions - Send power action","endpoint":"\/server\/***\/poweraction","code":200}}
+Redemarrage via https://mine.sttr.io (cle brute) : HTTP 200
 Serveur redemarre.
