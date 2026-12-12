@@ -58,7 +58,8 @@ jobs:
             ouvrir="$confirm; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; cd $DOSSIER"
             nouveaux=""
             for f in client/mods/armes-*.jar client/mods/bestiaire-*.jar client/mods/FarmersDelight-*.jar client/mods/alcocraft-*.jar; do
-              [ -f "$f" ] && nouveaux="$nouveaux $(basename "$f")"
+              n=$(basename "$f")
+              if [ -f "$f" ] && [[ "$n" =~ ^[A-Za-z0-9._+-]+\.jar$ ]]; then nouveaux="$nouveaux $n"; fi
             done
             echo "A envoyer :$nouveaux"
             # 1) envoyer les nouveaux jars
@@ -68,13 +69,17 @@ jobs:
             # 2) retirer les anciennes versions de nos mods
             liste=$(lftp -c "$ouvrir; cls -1" | tr -d '\r')
             cmds="$ouvrir"; vieux=""
+            set -f                                   # pas d'expansion de * dans les noms lus sur le serveur
             for r in $liste; do
+              # un nom inattendu (espace, ; ! guillemet...) n'entre jamais dans une commande lftp
+              if ! [[ "$r" =~ ^[A-Za-z0-9._+-]+$ ]]; then echo "Nom ignore (caracteres inattendus)"; continue; fi
               case "$r" in armes-*.jar|bestiaire-*.jar|FarmersDelight-*.jar|alcocraft-*.jar)
                 case " $nouveaux " in *" $r "*) ;; *) vieux="$vieux $r"; cmds="$cmds; rm $r";; esac;;
                 # mods retirés du jeu (remplacés par le Bestiaire)
                 forcemaster_rpg-*.jar) vieux="$vieux $r"; cmds="$cmds; rm $r";;
               esac
             done
+            set +f
             if [ -n "$vieux" ]; then echo "Retires :$vieux"; lftp -c "$cmds"; fi
             echo "Dossier mods du serveur :"; lftp -c "$ouvrir; cls -1"
           } 2>&1 | tee /tmp/journal.txt
@@ -89,7 +94,7 @@ jobs:
               for auth in brute base64; do
                 k="$CLE"; [ $auth = base64 ] && k="$b64"
                 code=$(curl -s -m 30 -o /tmp/rep.txt -w '%{http_code}' -X PUT "$base/server/$SERVEUR/poweraction" -H "Authorization: Bearer $k" -H 'Content-Type: application/json' -H 'Accept: application/json' -d '{"poweraction":"restart"}' || true)
-                echo "Redemarrage via $base (cle $auth) : HTTP $code $(head -c 300 /tmp/rep.txt 2>/dev/null)"
+                echo "Redemarrage via $base (cle $auth) : HTTP $code"
                 case "$code" in 2*) echo "Serveur redemarre."; exit 0;; esac
               done
             done
