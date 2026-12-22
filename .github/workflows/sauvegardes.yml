@@ -1,0 +1,25 @@
+name: Verifier les sauvegardes du serveur
+# Lecture seule : liste (nom et taille) le dossier /sauvegardes du serveur, ecrit par le Bestiaire avant une grosse suppression. A lancer a la main.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    env:
+      HOTE: ${{ secrets.SFTP_HOTE }}
+      PORT: ${{ secrets.SFTP_PORT }}
+      UTIL: ${{ secrets.SFTP_UTILISATEUR }}
+      LFTP_PASSWORD: ${{ secrets.SFTP_MOT_DE_PASSE }}
+      EMPREINTE: ${{ secrets.SFTP_EMPREINTE }}
+    steps:
+      - name: Liste
+        shell: bash
+        run: |
+          sudo apt-get install -y -qq lftp > /dev/null 2>&1; confirm="set sftp:auto-confirm yes"
+          if [ -n "$EMPREINTE" ]; then
+            if [ "${PORT:-22}" = "22" ]; then nom="$HOTE"; else nom="[$HOTE]:$PORT"; fi
+            mkdir -p ~/.ssh; printf '%s\n' "$EMPREINTE" | grep -oE '(ssh-[a-z0-9-]+|ecdsa-sha2-[a-z0-9-]+) [A-Za-z0-9+/=]+' | sed "s|^|$nom |" > ~/.ssh/known_hosts; chmod 600 ~/.ssh/known_hosts; confirm="set sftp:auto-confirm no"
+          fi
+          lftp -c "$confirm; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; cls -l --size --name /sauvegardes" 2>&1 | sed "s|$HOTE|***|g"
