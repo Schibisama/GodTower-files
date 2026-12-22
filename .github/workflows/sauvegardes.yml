@@ -22,4 +22,4 @@ jobs:
             if [ "${PORT:-22}" = "22" ]; then nom="$HOTE"; else nom="[$HOTE]:$PORT"; fi
             mkdir -p ~/.ssh; printf '%s\n' "$EMPREINTE" | grep -oE '(ssh-[a-z0-9-]+|ecdsa-sha2-[a-z0-9-]+) [A-Za-z0-9+/=]+' | sed "s|^|$nom |" > ~/.ssh/known_hosts; chmod 600 ~/.ssh/known_hosts; confirm="set sftp:auto-confirm no"
           fi
-          lftp -c "$confirm; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; cls -l --size --name /sauvegardes" 2>&1 | sed "s|$HOTE|***|g"
+          lftp -c "$confirm; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; ls -l /sauvegardes" 2>&1 | sed "s|$HOTE|***|g"
