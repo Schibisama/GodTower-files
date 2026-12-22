@@ -30,4 +30,6 @@ console.log(JSON.stringify({
   managed: settings.managed || ['mods', 'kubejs', 'shaderpacks', 'resourcepacks'],
   server: settings.server || '',
   files,
+  // lu par le lanceur PC seulement (Iris et Sodium ne marchent pas sur Android)
+  ordinateur: (settings.externalOrdinateur || []).map((e) => ({ path: e.path, sha1: e.sha1, size: e.size, url: e.url })),
 }, null, 1))
