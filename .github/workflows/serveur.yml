@@ -82,6 +82,17 @@ jobs:
             set +f
             if [ -n "$vieux" ]; then echo "Retires :$vieux"; lftp -c "$cmds"; fi
             echo "Dossier mods du serveur :"; lftp -c "$ouvrir; cls -1"
+            # 3) icone et description du serveur (CONSIGNE_2 partie 10) : seule la ligne motd change, le reste de server.properties n'est ni touche ni affiche
+            racine="$(dirname "$DOSSIER")"; prop="$confirm; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; cd $racine"
+            if [ -f serveur/server-icon.png ]; then lftp -c "$prop; put serveur/server-icon.png -o server-icon.png" && echo "Icone du serveur envoyee."; fi
+            motd='motd=La Tour des Dieux d\u00e9chus. Vingt-cinq \u00e9tages, un sommet vide.'
+            rm -f /tmp/sp /tmp/sp2; lftp -c "$prop; get server.properties -o /tmp/sp" || true
+            if [ -s /tmp/sp ] && [ "$(grep -c '^motd=' /tmp/sp)" = 1 ] && grep -q '^server-port=' /tmp/sp; then
+              M="$motd" perl -pe 's/^motd=[^\r\n]*/$ENV{M}/' /tmp/sp > /tmp/sp2
+              if cmp -s /tmp/sp /tmp/sp2; then echo "Description du serveur : deja a jour."
+              elif [ "$(wc -l < /tmp/sp)" = "$(wc -l < /tmp/sp2)" ]; then lftp -c "$prop; put /tmp/sp -o server.properties.avant; put /tmp/sp2 -o server.properties" && echo "Description du serveur mise a jour."; fi
+            else echo "Description du serveur : server.properties introuvable, rien change."; fi
+            rm -f /tmp/sp /tmp/sp2
           } 2>&1 | tee /tmp/journal.txt
       - name: Redemarrage
         shell: bash
