@@ -22,4 +22,9 @@ jobs:
             if [ "${PORT:-22}" = "22" ]; then nom="$HOTE"; else nom="[$HOTE]:$PORT"; fi
             mkdir -p ~/.ssh; printf '%s\n' "$EMPREINTE" | grep -oE '(ssh-[a-z0-9-]+|ecdsa-sha2-[a-z0-9-]+) [A-Za-z0-9+/=]+' | sed "s|^|$nom |" > ~/.ssh/known_hosts; chmod 600 ~/.ssh/known_hosts; confirm="set sftp:auto-confirm no"
           fi
-          lftp -c "$confirm; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; ls -l /sauvegardes" 2>&1 | sed "s|$HOTE|***|g"
+          lftp -c "$confirm; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; ls -l /logs; ls -l /crash-reports; get -O /tmp /logs/latest.log; get -O /tmp /server.properties" 2>&1 | sed "s|$HOTE|***|g" | tail -40 || true
+          M='s/[0-9]{1,3}(\.[0-9]{1,3}){3}/IP/g'; date -u
+          grep -E '^(server-port|enable-status|online-mode|max-players)=' /tmp/server.properties || true; grep -q '^server-ip=.' /tmp/server.properties && echo "server-ip rempli" || echo "server-ip vide"
+          wc -l /tmp/latest.log; head -1 /tmp/latest.log | sed -E "$M" | cut -c1-200
+          grep -aE 'Starting Minecraft server|Done \(|FAILED TO BIND|Stopping|Crash report|crash|FATAL|Preparing crash|Loading errors|Mod loading|OutOfMemory' /tmp/latest.log | sed -E "$M" | cut -c1-260 | tail -25
+          echo --- fin; tail -3 /tmp/latest.log | cut -c1-60
