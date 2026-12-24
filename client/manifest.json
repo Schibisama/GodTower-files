@@ -1,12 +1,12 @@
 {
- "version": "2026-12-24T20:48:42.342Z",
+ "version": "2026-12-24T21:59:11.146Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
   "mods",
   "resourcepacks"
  ],
- "server": "91.197.6.164:22974",
+ "server": "91.197.6.237:21490",
  "files": [
   {
    "path": "mods/additional_rpg_jewelry-neoforge-2.4.0+1.21.1.jar",

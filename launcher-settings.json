@@ -1,7 +1,7 @@
 {
   "minecraft": "1.21.1",
   "neoforge": "21.1.268",
-  "server": "91.197.6.164:22974",
+  "server": "91.197.6.237:21490",
   "managed": [
     "mods",
     "resourcepacks"
