@@ -1,5 +1,5 @@
 {
- "version": "2026-12-24T16:32:02.844Z",
+ "version": "2026-12-24T16:59:21.575Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -66,9 +66,9 @@
    "url": "https://cdn.modrinth.com/data/8hqOZzxM/versions/W5IDK0rr/berserker_rpg-neoforge-3.2.1%2B1.21.1.jar"
   },
   {
-   "path": "mods/bestiaire-0.154.0.jar",
-   "sha1": "f53b1e589cc2e2b44be963e3a6161a0c5d96415e",
-   "size": 42814864
+   "path": "mods/bestiaire-0.154.1.jar",
+   "sha1": "ada753c2fca0fe253cadd31de1f55dca9517d671",
+   "size": 42816292
   },
   {
    "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
@@ -249,6 +249,12 @@
    "sha1": "38af70fa4dc4b2aaac636e92fdba3bedd5a025e1",
    "size": 1162994,
    "url": "https://cdn.modrinth.com/data/AANobbMI/versions/Pb3OXVqC/sodium-neoforge-0.6.13%2Bmc1.21.1.jar"
+  },
+  {
+   "path": "mods/godtower-chargement-1.0.0.jar",
+   "sha1": "f4171eccf0b1b285850da0ecb2e2199a93ef7b88",
+   "size": 2462777,
+   "url": "https://raw.githubusercontent.com/Schibisama/GodTower-files/main/ordinateur/mods/godtower-chargement-1.0.0.jar"
   }
  ]
 }
