@@ -27,4 +27,6 @@ jobs:
           grep -E '^(server-port|enable-status|online-mode|max-players)=' /tmp/server.properties || true; grep -q '^server-ip=.' /tmp/server.properties && echo "server-ip rempli" || echo "server-ip vide"
           wc -l /tmp/latest.log; head -1 /tmp/latest.log | sed -E "$M" | cut -c1-200
           grep -aE 'Starting Minecraft server|Done \(|FAILED TO BIND|Stopping|Crash report|crash|FATAL|Preparing crash|Loading errors|Mod loading|OutOfMemory' /tmp/latest.log | sed -E "$M" | cut -c1-260 | tail -25
+          IP=$(sed -n 's/^server-ip=//p' /tmp/server.properties | tr -d '\r '); [ "$IP" = 91.197.6.164 ] && echo 'IP identique a celle du lanceur' || echo "IP differente : ${IP%.*}.x"
+          for a in 91.197.6.164 "$IP"; do for q in 21490 22974; do timeout 6 bash -c "</dev/tcp/$a/$q" 2>/dev/null && echo "$q ouvert" || echo "$q ferme"; done; done
           echo --- fin; tail -3 /tmp/latest.log | cut -c1-60
