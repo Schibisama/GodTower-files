@@ -1,5 +1,5 @@
 {
- "version": "2026-12-24T15:26:15.200Z",
+ "version": "2026-12-24T16:31:25.500Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -66,9 +66,9 @@
    "url": "https://cdn.modrinth.com/data/8hqOZzxM/versions/W5IDK0rr/berserker_rpg-neoforge-3.2.1%2B1.21.1.jar"
   },
   {
-   "path": "mods/bestiaire-0.153.0.jar",
-   "sha1": "4566ca6a159bc5f899bc835432c8fd3f9530a172",
-   "size": 41935741
+   "path": "mods/bestiaire-0.154.0.jar",
+   "sha1": "f53b1e589cc2e2b44be963e3a6161a0c5d96415e",
+   "size": 42814864
   },
   {
    "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
