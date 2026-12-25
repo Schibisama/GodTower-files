@@ -54,6 +54,14 @@ for d in region entities poi; do
 done
 S "mirror -R --no-perms $N/datapacks /$M/datapacks; put $T/apres/level.dat -o /$M/level.dat; mirror -R --no-perms $T/apres/playerdata /$M/playerdata" > /dev/null
 S "rm -r /$M/nouveau"
+# bordure : notre mod impose celle de son fichier de reglages, il faut donc y mettre celle du nouveau monde
+S "get /config/bestiaire_monde.json -o $T/bm.json" > /dev/null
+python3 -I - "$T/bm.json" <<'PY'
+import json, sys
+f = sys.argv[1]; d = json.load(open(f, encoding='utf-8')); d.update(centre_x=-512, centre_z=0, taille_monde=10240)
+json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+PY
+S "put $T/bm.json -o /config/bestiaire_monde.json" > /dev/null; echo "Bordure reglee."
 # places notees dans l'ancien monde (repousse, sacs de couchage, campements, coins de peche, cordes, raids) : mises de cote
 dt=$(liste "/$M/data/")
 for f in bestiaire_repousse bestiaire_couchages bestiaire_campements bestiaire_peche chunks raids; do
