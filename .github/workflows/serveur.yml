@@ -76,7 +76,7 @@ jobs:
               case "$r" in armes-*.jar|bestiaire-*.jar|voix-*.jar|FarmersDelight-*.jar|alcocraft-*.jar)
                 case " $nouveaux " in *" $r "*) ;; *) vieux="$vieux $r"; cmds="$cmds; rm $r";; esac;;
                 # mods retirés du jeu (remplacés par le Bestiaire)
-                forcemaster_rpg-*.jar) vieux="$vieux $r"; cmds="$cmds; rm $r";;
+                forcemaster_rpg-*.jar|SimplyTooltips-*.jar|additional_rpg_jewelry-*.jar|archers-*.jar|archers_expansion-*.jar|architectury-*.jar|armor_model_api-*.jar|bards_rpg-*.jar|berserker_rpg-*.jar|bundle-api-*.jar|critical_strike-*.jar|elemental_wizards_rpg-*.jar|fzzy_config-*.jar|jewelry-*.jar|kotlinforforge-*.jar|mrpg-lib-*.jar|paladins-*.jar|ranged_weapon_api-*.jar|relics-*.jar|rogues-*.jar|runes-*.jar|shield_api-*.jar|simplyswords-*.jar|skill_tree-*.jar|spell_engine-*.jar|spell_power-*.jar|structure_pool_api-*.jar|wizards-*.jar) vieux="$vieux $r"; cmds="$cmds; rm $r";;
               esac
             done
             set +f
