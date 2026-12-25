@@ -30,7 +30,9 @@ unzip -q "/mnt/gt/$Z" -d /mnt/gt/n; N=/mnt/gt/n/GodTower_Monde; n=$(ls $N/region
 # 1) envoi a cote, serveur encore ouvert
 printf '%s\n' "$la" | grep -qx nouveau && S "rm -r /$M/nouveau"
 S "mkdir /$M/nouveau; mirror -R --parallel=6 --no-perms $N /$M/nouveau" > /dev/null
-S "mirror --dry-run -R --no-perms --ignore-time $N /$M/nouveau" > "$T/reste"; [ ! -s "$T/reste" ] || fin "Envoi incomplet : l'ancien monde reste en place."
+S "mirror --dry-run -R --no-perms --ignore-time $N /$M/nouveau" > "$T/reste"
+# lftp annonce toujours la creation du dossier d'arrivee, meme quand tout y est deja
+sed -i -E '\#^mkdir -p sftp://.*/nouveau/?$#d' "$T/reste"; [ ! -s "$T/reste" ] || fin "Envoi incomplet : l'ancien monde reste en place."
 echo "Monde envoye et verifie : $n fichiers de region."
 # 2) arret
 adr=$(python3 -c "import json;print(json.load(open('launcher-settings.json'))['server'])")
