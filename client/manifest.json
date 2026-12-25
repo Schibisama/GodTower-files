@@ -1,5 +1,5 @@
 {
- "version": "2026-12-25T10:06:40.427Z",
+ "version": "2026-12-25T12:33:43.430Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -66,9 +66,9 @@
    "url": "https://cdn.modrinth.com/data/8hqOZzxM/versions/W5IDK0rr/berserker_rpg-neoforge-3.2.1%2B1.21.1.jar"
   },
   {
-   "path": "mods/bestiaire-0.166.1.jar",
-   "sha1": "e5906c7e5089f4b317ea471de957956eb2268848",
-   "size": 56203138
+   "path": "mods/bestiaire-0.166.2.jar",
+   "sha1": "9fefb691e3d9eec3e45a4a8aa419a45d00d25c10",
+   "size": 56203220
   },
   {
    "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
@@ -226,9 +226,9 @@
    "url": "https://cdn.modrinth.com/data/LrYZi08Q/versions/kdWVYKdx/structure_pool_api-neoforge-1.2.1%2B1.21.1.jar"
   },
   {
-   "path": "mods/voix-0.3.1.jar",
-   "sha1": "833c22b0cfaf64a121f5d796debb03cd2bbb6251",
-   "size": 540161
+   "path": "mods/voix-0.3.2.jar",
+   "sha1": "2f003662f4bce60a9b1b193ac63576f0777f403c",
+   "size": 540301
   },
   {
    "path": "mods/wizards-neoforge-3.1.3+1.21.1.jar",
