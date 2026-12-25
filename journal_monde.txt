@@ -1,7 +1,13 @@
-Monde, 25/12/2026 22:56 UTC
-Dossiers du monde : DIM-1 DIM1 advancements data datapacks dimensions entities level.dat level.dat_old playerdata poi region serverconfig session.lock stats 
-Fichiers de region actuels : 39 ; taille du monde : 981 Mo
+Monde, 25/12/2026 23:08 UTC
+Dossiers du monde : DIM-1 DIM1 advancements data datapacks dimensions entities level.dat level.dat_old nouveau playerdata poi region serverconfig session.lock stats 
+Fichiers de region actuels : 39 ; taille du monde : 3432 Mo
 Essai sur une copie : Fiches relues : 2 joueurs, dont 2 ramenes au depart ; places de retour corrigees : 4
 Morceaux du monde sur le serveur : GodTower_Monde.zip.001 GodTower_Monde.zip.002 GodTower_Monde.zip.003 GodTower_Monde.zip.004 
 Zip recu, empreinte exacte.
-Envoi incomplet : l'ancien monde reste en place.
+Monde envoye et verifie : 400 fichiers de region.
+Serveur arrete.
+Fiches relues : 2 joueurs, dont 2 ramenes au depart ; places de retour corrigees : 4
+Bordure reglee.
+Nouveau monde en place : 400 fichiers de region.
+Serveur relance : demarrage termine 1 fois ; morceaux illisibles 0 ; plantage 0
+Morceaux retires du serveur.
