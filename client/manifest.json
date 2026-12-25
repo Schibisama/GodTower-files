@@ -1,5 +1,5 @@
 {
- "version": "2026-12-25T22:22:53.678Z",
+ "version": "2026-12-25T23:56:23.723Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -24,9 +24,9 @@
    "size": 38125
   },
   {
-   "path": "mods/bestiaire-0.169.0.jar",
-   "sha1": "460ee6a5b775f8966447af33f7c56104c321bc21",
-   "size": 55757227
+   "path": "mods/bestiaire-0.169.1.jar",
+   "sha1": "a2bd4c7cd32e230073a0dfb8c8d295ec9a8ec722",
+   "size": 55757551
   },
   {
    "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
@@ -81,6 +81,12 @@
    "sha1": "38af70fa4dc4b2aaac636e92fdba3bedd5a025e1",
    "size": 1162994,
    "url": "https://cdn.modrinth.com/data/AANobbMI/versions/Pb3OXVqC/sodium-neoforge-0.6.13%2Bmc1.21.1.jar"
+  },
+  {
+   "path": "mods/xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+   "sha1": "2936c9cb9dfbdab145fe6f1e8ae2c68915246a5f",
+   "size": 1427078,
+   "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar"
   },
   {
    "path": "mods/godtower-chargement-1.0.0.jar",
