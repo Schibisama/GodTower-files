@@ -1,0 +1,40 @@
+name: Installer le monde sur le serveur
+# Se lance quand monde/ordre.txt change : mode=essai (lecture seule) ou mode=installer, sha256=<empreinte du zip>.
+# Le zip GodTower_Monde.zip est depose par Schibi dans le dossier principal du serveur (WinSCP). Il n'est JAMAIS mis dans ce depot (ville achetee).
+# Garde : fiches des joueurs, guildes, amis, reglages, autres dimensions. Remplace (accord de Schibi, 25/12, sans sauvegarde) : region, entities, poi du monde principal.
+# Le journal est public : ni adresse, ni nom de joueur.
+on:
+  push:
+    branches: [main]
+    paths: ['monde/ordre.txt']
+concurrency: serveur
+permissions:
+  contents: write
+jobs:
+  monde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      HOTE: ${{ secrets.SFTP_HOTE }}
+      PORT: ${{ secrets.SFTP_PORT }}
+      UTIL: ${{ secrets.SFTP_UTILISATEUR }}
+      LFTP_PASSWORD: ${{ secrets.SFTP_MOT_DE_PASSE }}
+      CLE: ${{ secrets.MINESTRATOR_CLE }}
+      SERVEUR: ${{ secrets.MINESTRATOR_SERVEUR }}
+      EMPREINTE: ${{ secrets.SFTP_EMPREINTE }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Monde
+        shell: bash
+        run: bash monde/installer.sh 2>&1 | tee /tmp/journal.txt
+      - name: Journal dans le depot
+        if: always()
+        shell: bash
+        run: |
+          { echo "Monde, $(date -u '+%d/%m/%Y %H:%M') UTC"; cat /tmp/journal.txt 2>/dev/null; } > journal_monde.txt
+          for v in "$HOTE" "$UTIL" "$LFTP_PASSWORD" "$CLE" "$SERVEUR" "$EMPREINTE" "$(printf %s "$CLE" | base64 -w0)"; do
+            [ -n "$v" ] && V="$v" perl -pi -e 's/\Q$ENV{V}\E/***/g' journal_monde.txt
+          done
+          git config user.name "godtower-bot"; git config user.email "bot@users.noreply.github.com"
+          git add journal_monde.txt; git commit -qm "Journal du monde" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
