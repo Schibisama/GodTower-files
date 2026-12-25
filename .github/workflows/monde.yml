@@ -1,6 +1,6 @@
 name: Installer le monde sur le serveur
 # Se lance quand monde/ordre.txt change : mode=essai (lecture seule) ou mode=installer, sha256=<empreinte du zip>.
-# Le zip GodTower_Monde.zip est depose par Schibi dans le dossier principal du serveur (WinSCP). Il n'est JAMAIS mis dans ce depot (ville achetee).
+# Les morceaux GodTower_Monde.zip.001 a .004 sont deposes par Schibi dans le dossier principal du serveur (WinSCP). Il n'est JAMAIS mis dans ce depot (ville achetee).
 # Garde : fiches des joueurs, guildes, amis, reglages, autres dimensions. Remplace (accord de Schibi, 25/12, sans sauvegarde) : region, entities, poi du monde principal.
 # Le journal est public : ni adresse, ni nom de joueur.
 on:

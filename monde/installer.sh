@@ -20,12 +20,12 @@ echo "Fichiers de region actuels : $(liste "/$M/region/" | wc -l) ; taille du mo
 mkdir -p "$T/avant/playerdata"
 S "get /$M/level.dat -o $T/avant/level.dat; mirror --include-glob *.dat /$M/playerdata $T/avant/playerdata" > /dev/null
 echo "Essai sur une copie : $(python3 -I monde/adapter.py "$T/avant/level.dat" "$T/avant/playerdata")"
-racine=$(liste "/"); if printf '%s\n' "$racine" | grep -qx "$Z"; then zip=1; else zip=0; fi; echo "Zip du monde sur le serveur : $([ $zip = 1 ] && echo present || echo absent)"
+racine=$(liste "/"); P=$(printf '%s\n' "$racine" | grep -xE 'GodTower_Monde\.zip\.00[1-9]' | sort || true); zip=0; [ -z "$P" ] || zip=1; echo "Morceaux du monde sur le serveur : $(printf '%s ' $P)"
 if [ "$mode" = essai ]; then echo "Essai fini, rien n'a change."; exit 0; fi
 
 [ $zip = 1 ] && [ -n "$sha" ] || fin "Zip ou empreinte absents : rien n'est change."
 sudo mkdir -p /mnt/gt; sudo chown "$USER" /mnt/gt
-S "pget -n 4 /$Z -o /mnt/gt/$Z" > /dev/null; echo "$sha  /mnt/gt/$Z" | sha256sum -c --quiet || fin "Le zip n'est pas le bon (ou mal copie) : rien n'est change."; echo "Zip recu, empreinte exacte."
+for q in $P; do S "pget -n 4 /$q -o /mnt/gt/$q" > /dev/null; done; (cd /mnt/gt && cat GodTower_Monde.zip.00[1-9] > $Z && rm GodTower_Monde.zip.00[1-9]); echo "$sha  /mnt/gt/$Z" | sha256sum -c --quiet || fin "Le zip n'est pas le bon (ou mal copie) : rien n'est change."; echo "Zip recu, empreinte exacte."
 unzip -q "/mnt/gt/$Z" -d /mnt/gt/n; N=/mnt/gt/n/GodTower_Monde; n=$(ls $N/region | grep -c '\.mca$'); [ "$n" -ge 400 ] || fin "Zip incomplet : rien n'est change."
 # 1) envoi a cote, serveur encore ouvert
 printf '%s\n' "$la" | grep -qx nouveau && S "rm -r /$M/nouveau"
@@ -73,4 +73,4 @@ for i in $(seq 72); do if ouvert; then break; fi; sleep 5; done; ouvert || fin "
 sleep 45; S "get /logs/latest.log -o $T/log" > /dev/null
 compte() { grep -ciE "$1" "$T/log" || true; }
 echo "Serveur relance : demarrage termine $(compte 'Done \(') fois ; morceaux illisibles $(compte "Couldn.t load chunk|Failed to load chunk|is in the wrong location") ; plantage $(compte 'Preparing crash report|Encountered an unexpected exception')"
-S "rm /$Z"; echo "Zip retire du serveur."
+for q in $P; do S "rm /$q"; done; echo "Morceaux retires du serveur."
