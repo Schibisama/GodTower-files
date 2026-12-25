@@ -1,0 +1,34 @@
+name: Etat du serveur
+# Demande au serveur s'il repond (question de la liste des serveurs de Minecraft). Case « relancer » : redemarrage SEULEMENT s'il ne repond pas.
+# N'affiche que oui/non, le nombre de joueurs et le code de l'hebergeur : aucun journal, aucune donnee de joueur.
+on:
+  workflow_dispatch:
+    inputs:
+      relancer: { type: boolean, default: false }
+permissions:
+  contents: read
+concurrency: serveur
+jobs:
+  etat:
+    runs-on: ubuntu-latest
+    env:
+      CLE: ${{ secrets.MINESTRATOR_CLE }}
+      SERVEUR: ${{ secrets.MINESTRATOR_SERVEUR }}
+      RELANCER: ${{ inputs.relancer }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - shell: bash
+        run: |
+          cat > /tmp/q.js <<'J'
+          const { etatServeur } = require(process.env.GITHUB_WORKSPACE + '/outils_serveur/etat.js')
+          const a = require(process.env.GITHUB_WORKSPACE + '/launcher-settings.json').server
+          const s = typeof a === 'string' ? a : `${a.host || a.hote || a.address}${a.port ? ':' + a.port : ''}`
+          etatServeur(s, 10000).then(r => { console.log('ETAT ' + (r.enLigne ? `repond, ${r.joueurs} joueur(s)` : 'ne repond pas')); process.exit(r.enLigne ? 0 : 3) })
+          J
+          for i in 1 2 3; do node /tmp/q.js && exit 0; sleep 10; done
+          [ "$RELANCER" = true ] || exit 0
+          for k in "$CLE" "$(printf %s "$CLE" | base64 -w0)"; do
+            code=$(curl -s -m 30 -o /dev/null -w '%{http_code}' -X PUT "https://mine.sttr.io/server/$SERVEUR/poweraction" -H "Authorization: Bearer $k" -H 'Content-Type: application/json' -d '{"poweraction":"restart"}' || true)
+            echo "RELANCE HTTP $code"; case "$code" in 2*) break;; esac
+          done
+          for i in $(seq 1 24); do sleep 15; node /tmp/q.js && exit 0; done; echo "Toujours eteint apres 6 minutes"; exit 1
