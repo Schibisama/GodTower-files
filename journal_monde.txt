@@ -1,0 +1,6 @@
+Monde, 25/12/2026 20:24 UTC
+Dossiers du monde : DIM-1 DIM1 advancements data datapacks dimensions entities level.dat level.dat_old playerdata poi region serverconfig session.lock stats 
+Fichiers de region actuels : 39 ; taille du monde : 981 Mo
+Essai sur une copie : Fiches relues : 2 joueurs, dont 2 ramenes au depart ; places de retour corrigees : 4
+Zip du monde sur le serveur : absent
+Essai fini, rien n'a change.
