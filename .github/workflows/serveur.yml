@@ -25,7 +25,7 @@ jobs:
       SERVEUR: ${{ secrets.MINESTRATOR_SERVEUR }}
       EMPREINTE: ${{ secrets.SFTP_EMPREINTE }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Envoi
         shell: bash
         run: |
@@ -81,7 +81,9 @@ jobs:
             done
             set +f
             if [ -n "$vieux" ]; then echo "Retires :$vieux"; lftp -c "$cmds"; fi
-            echo "Dossier mods du serveur :"; lftp -c "$ouvrir; cls -1"
+            # le journal est public : on compte les mods du serveur sans les nommer
+            la=$(lftp -c "$ouvrir; cls -1" | tr -d '\r'); manque=""; for n in $nouveaux; do printf '%s\n' "$la" | grep -qxF "$n" || manque="$manque $n"; done
+            echo "Mods sur le serveur : $(printf '%s\n' "$la" | grep -c '\.jar$') ; nos mods y sont tous : $([ -z "$manque" ] && echo oui || echo "NON, manque$manque")"
             # 3) icone et description du serveur (CONSIGNE_2 partie 10) : seule la ligne motd change, le reste de server.properties n'est ni touche ni affiche
             racine="$(dirname "$DOSSIER")"; prop="$confirm; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; cd $racine"
             if [ -f serveur/server-icon.png ]; then lftp -c "$prop; put serveur/server-icon.png -o server-icon.png" && echo "Icone du serveur envoyee."; fi
