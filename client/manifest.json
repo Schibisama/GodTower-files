@@ -1,5 +1,5 @@
 {
- "version": "2026-12-26T16:48:47.529Z",
+ "version": "2026-12-26T17:44:50.045Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -24,9 +24,9 @@
    "size": 38125
   },
   {
-   "path": "mods/bestiaire-0.177.0.jar",
-   "sha1": "6a6d82926f158fc7f7411fd66e7c682aeb7aa24f",
-   "size": 57152398
+   "path": "mods/bestiaire-0.178.0.jar",
+   "sha1": "4764ad1414da1d6c0215453bbce387ef76bd1435",
+   "size": 57195367
   },
   {
    "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
@@ -64,9 +64,9 @@
    "url": "https://cdn.modrinth.com/data/gedNE4y2/versions/HJZB6bmA/player-animation-lib-forge-2.0.4%2B1.21.1.jar"
   },
   {
-   "path": "mods/voix-0.3.2.jar",
-   "sha1": "2f003662f4bce60a9b1b193ac63576f0777f403c",
-   "size": 540301
+   "path": "mods/voix-0.3.3.jar",
+   "sha1": "2b1c3ea36f39ed0ffa178b1ce44c41b3efb74927",
+   "size": 540806
   }
  ],
  "ordinateur": [
