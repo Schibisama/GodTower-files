@@ -3,6 +3,7 @@
 set -euo pipefail
 mode=$(sed -n 's/^mode=\([a-z]*\)$/\1/p' monde/ordre.txt); sha=$(sed -n 's/^sha256=\([0-9a-f]\{64\}\)$/\1/p' monde/ordre.txt); Z=GodTower_Monde.zip
 fin() { echo "$1"; exit 1; }
+if [ "$mode" = arbres ]; then exec bash monde/arbres.sh; fi
 case "$mode" in essai|installer) ;; *) fin "Ordre inconnu";; esac
 [ -n "$EMPREINTE" ] || fin "Empreinte SFTP absente : arret."
 sudo apt-get install -y -qq lftp > /dev/null 2>&1
