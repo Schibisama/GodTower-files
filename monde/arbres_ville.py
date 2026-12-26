@@ -9,6 +9,9 @@ from multiprocessing.shared_memory import SharedMemory
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import coller_build as C, corriger_flore as F
 R = [(a, b) for a in range(-3, 1) for b in range(-2, 2)]; X0, Z0, Y0 = -1536, -1024, 16; DIM = (240, 2048, 2048)
 MOU = ('torch', 'lantern', 'carpet', 'vine', 'cocoa', 'flower', 'roots', 'chain', 'lichen', 'button')
+# constructions du créateur que rien ne tient (Schibi 26/12 : « Enlève aussi les 4 constructions en pierre qui flottent ») : coin x, y, z et nombre de blocs mesurés
+RETIRER = [(-686, 153, 247, 868), (-553, 154, 348, 868), (-165, 126, 372, 1803), (-794, 157, 413, 2468)]
+DETAIL = ('lantern', 'button', 'torch', 'chain', 'carpet', 'vine')
 def classe(n):
     """0 vide, 2 feuilles, 3 bois des arbres, 4 plein, 1 détails de bois (marches, trappes, barrières : ni sol ni tronc)"""
     if n.endswith('_leaves'): return 2
@@ -27,21 +30,24 @@ def charge(a):
             pal, v = C.cases(q['block_states'][1]); g[y:y + 16, z:z + 16, x:x + 16] = np.array([classe(e['Name'][1].decode()[10:]) for e in pal], np.uint8)[v].reshape(16, 16, 16)
     del g; m.close(); return K
 def ecrit(a):
-    """pose[(y, z, x)] : -1 = vide, sinon hauteur du bloc de tronc à recopier"""
+    """pose[(y, z, x)] : -1 = vide, -2 = vide si c'est un détail accroché (lanterne, bouton…), sinon hauteur du bloc de tronc à recopier"""
     monde, sortie, r, P = a; nom = 'r.%d.%d.mca' % r; reg = C.lire(monde + '/region/' + nom); par = {}; n = 0
     for x, y, z, s in P.tolist(): par.setdefault((z >> 4 & 31) * 32 + (x >> 4 & 31), []).append((x & 15, y, z & 15, s))
     for i, l in par.items():
-        c = C.nbt_lit(zlib.decompress(reg[i][0][5:])); S = {(q['Y'][1] + 128) % 256 - 128: q for q in c['sections'][1][1]}; D = {}
+        c = C.nbt_lit(zlib.decompress(reg[i][0][5:])); S = {(q['Y'][1] + 128) % 256 - 128: q for q in c['sections'][1][1]}; D = {}; vides = set()
         def sec(Y):
             if Y not in D: p, v = C.cases(S[Y]['block_states'][1]); D[Y] = (list(p), v.copy())
             return D[Y]
         for x, y, z, s in l:
             k = z * 16 + x; p, v = sec(y >> 4)
-            if s == -1: e = C.bloc('air')
+            if s == -2 and not p[v[(y & 15) * 256 + k]]['Name'][1].decode().endswith(DETAIL): continue
+            if s < 0: e = C.bloc('air'); vides.add((x, y, z))
             else: q, w = sec(s >> 4); e = q[w[(s & 15) * 256 + k]]; assert e['Name'][1].endswith((b'_wood', b'_roots')), e
             if e not in p: p.append(e)
             v[(y & 15) * 256 + k] = p.index(e); n += 1
         for Y, (p, v) in D.items(): S[Y]['block_states'] = (10, C.section(p, v))
+        be = c['block_entities'][1][1]; garde = [q for q in be if (q['x'][1] & 15, q['y'][1], q['z'][1] & 15) not in vides]
+        if len(garde) != len(be): c['block_entities'] = (9, (10 if garde else 0, garde))
         for q in S.values(): q.pop('BlockLight', None); q.pop('SkyLight', None)
         c['isLightOn'] = (1, 0); c['Heightmaps'] = (10, {}); reg[i] = (C.morceau(C.nbt_ecrit(c)), reg[i][1])
     f = sortie + '/' + nom; C.ecrire(f + '.neuf', reg); assert C.lire(f + '.neuf') == reg; os.replace(f + '.neuf', f); return n
@@ -90,13 +96,19 @@ if __name__ == '__main__':
     for q in range(1, n + 1):
         if tenu[q] or not arb[q] or s[q - 1][0].start == 0: continue
         e = s[q - 1]
+        c0 = (e[2].start + int(x0) + X0, e[0].start + Y0, e[1].start + int(z0) + Z0)
+        if any(abs(c0[0] - t[0]) <= 1 and abs(c0[1] - t[1]) <= 1 and abs(c0[2] - t[2]) <= 1 and abs(int(nb[q]) - t[3]) <= 40 for t in RETIRER):
+            b = tuple(slice(max(t.start - 1, 0), t.stop + 1) for t in e); u = L[b] == q; v = N.binary_dilation(u, np.ones((3, 3, 3))) & (g[b] == 0); print('construction enlevée', c0, int(nb[q]), 'blocs')
+            for m, val in ((u, None), (v, -2)):
+                for i, j, k in np.argwhere(m).tolist(): pose[i + b[0].start, j + b[1].start, k + b[2].start] = val
+            continue
         if arb[q] < nb[q] * .5: aut.append((int(nb[q]), e[2].start + int(x0) + X0, e[0].start + Y0, e[1].start + int(z0) + Z0)); continue
         if nb[q] < 8 and ab[tuple(slice(max(t.start - 4, 0), t.stop + 4) for t in e)].any(): continue
         ote[q] = True; gros += nb[q] >= 8; petits += nb[q] < 8
     y, z, x = np.nonzero(ote[L]); k = K[z, x]; print('morceaux enlevés : %d grands, %d petits, %d blocs (hors ville, laissés : %d) ; autres choses en l\'air laissées %s' % (gros, petits, k.sum(), (~k).sum(), sorted(aut)[-6:]))
     for a, b, c in zip(y[k].tolist(), z[k].tolist(), x[k].tolist()): pose[a, b, c] = None
     if sortie:
-        P = np.array([(c + int(x0) + X0, a + Y0, b + int(z0) + Z0, -1 if h is None else h + Y0) for (a, b, c), h in pose.items()]).reshape(-1, 4); os.makedirs(sortie, exist_ok=True); J = []
+        P = np.array([(c + int(x0) + X0, a + Y0, b + int(z0) + Z0, -1 if h is None else -2 if h == -2 else h + Y0) for (a, b, c), h in pose.items()]).reshape(-1, 4); os.makedirs(sortie, exist_ok=True); J = []
         for r in R:
             u = P[(P[:, 0] >> 9 == r[0]) & (P[:, 2] >> 9 == r[1])]
             if len(u): J.append((monde, sortie, r, u))

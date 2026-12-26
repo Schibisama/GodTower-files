@@ -6,7 +6,8 @@ fin() { echo "$1"; exit 1; }
 T=${T:-$(mktemp -d)}
 if [ -z "${ESSAI:-}" ]; then
   [ -n "$EMPREINTE" ] || fin "Empreinte SFTP absente : arret."
-  sudo apt-get install -y -qq lftp > /dev/null 2>&1; pip install -q numpy scipy > /dev/null 2>&1
+  sudo apt-get install -y -qq lftp > /dev/null 2>&1; python3 -m venv /tmp/ve > /dev/null; /tmp/ve/bin/pip install -q numpy scipy > /dev/null 2>&1; export PATH=/tmp/ve/bin:$PATH   # « python3 -I » ne voit pas les outils installes pour l'utilisateur
+  python3 -I -c 'import numpy, scipy.ndimage' || fin "Outils de calcul absents : rien n'est change."
   if [ "${PORT:-22}" = "22" ]; then nom="$HOTE"; else nom="[$HOTE]:$PORT"; fi
   mkdir -p ~/.ssh; printf '%s\n' "$EMPREINTE" | grep -oE '(ssh-[a-z0-9-]+|ecdsa-sha2-[a-z0-9-]+) [A-Za-z0-9+/=]+' | sed "s|^|$nom |" > ~/.ssh/known_hosts; chmod 600 ~/.ssh/known_hosts
   S() { lftp -c "set cmd:fail-exit yes; set sftp:auto-confirm no; set net:max-retries 4; set net:timeout 40; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; $1"; }
