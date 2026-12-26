@@ -1,5 +1,5 @@
 {
- "version": "2026-12-26T13:02:32.933Z",
+ "version": "2026-12-26T13:24:10.548Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -14,9 +14,9 @@
    "size": 445692
   },
   {
-   "path": "mods/armes-0.98.0.jar",
-   "sha1": "401fd5ac6e0f246403a33f3ebae27ad77664eada",
-   "size": 21265136
+   "path": "mods/armes-0.99.0.jar",
+   "sha1": "3acba7af640e05ae923bbc8d7a29c76ded86181b",
+   "size": 21750466
   },
   {
    "path": "mods/bendy-lib-neoforge-5.1.3.jar",
