@@ -1,9 +1,21 @@
-Monde, 26/12/2026 00:05 UTC
+Monde, 26/12/2026 00:23 UTC
 Fichiers de region sur le serveur : 400
 Serveur arrete.
 Copie recue.
-Traceback (most recent call last):
-  File "/home/runner/work/GodTower-files/GodTower-files/monde/corriger_flore.py", line 6, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
-Arret en route : le monde n'a pas change, serveur relance.
+267 régions {'cases': 10641946, 'morceaux': 54351, 'cases changées depuis (laissées)': 56}
+morceaux de la ville 6982
+troncs descendus 1016 écart avec le sol [(1, 765), (2, 114), (3, 89), (4, 20), (5, 5), (6, 7), (7, 4), (8, 3), (9, 3), (10, 4), (11, 1), (17, 1)]
+blocs de tronc ajoutés 30595
+construction enlevée (-165, 126, 372) 1803 blocs
+construction enlevée (-686, 153, 247) 868 blocs
+construction enlevée (-553, 154, 348) 868 blocs
+construction enlevée (-794, 157, 413) 2468 blocs
+écrit : 15 fichiers, 54418 blocs
+morceaux de la ville 6982
+troncs descendus 3 écart avec le sol [(1, 3)]
+blocs de tronc ajoutés 55
+écrit : 14 fichiers, 248 blocs
+Fichiers corriges : 269
+Envoi verifie, fichier par fichier.
+Serveur relance : demarrage termine 1 fois ; morceaux illisibles 0 ; plantage 0
+Anciens fichiers retires.
