@@ -1,5 +1,5 @@
 {
- "version": "2026-12-26T19:00:12.330Z",
+ "version": "2026-12-26T22:15:37.366Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -24,9 +24,9 @@
    "size": 38125
   },
   {
-   "path": "mods/bestiaire-0.178.1.jar",
-   "sha1": "721461944f769abfd864fbfd7d65b802b7afdba5",
-   "size": 57195397
+   "path": "mods/bestiaire-0.179.0.jar",
+   "sha1": "6de962730cbe4bcd4473d2452118dde22dec0e9f",
+   "size": 57195746
   },
   {
    "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
@@ -89,10 +89,10 @@
    "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar"
   },
   {
-   "path": "mods/godtower-chargement-1.0.0.jar",
-   "sha1": "f4171eccf0b1b285850da0ecb2e2199a93ef7b88",
-   "size": 2462777,
-   "url": "https://raw.githubusercontent.com/Schibisama/GodTower-files/main/ordinateur/mods/godtower-chargement-1.0.0.jar"
+   "path": "mods/godtower-chargement-1.0.1.jar",
+   "sha1": "a3cf65c45a8abc7d0a236c946c6e717dc49953b9",
+   "size": 2462774,
+   "url": "https://raw.githubusercontent.com/Schibisama/GodTower-files/main/ordinateur/mods/godtower-chargement-1.0.1.jar"
   }
  ]
 }
