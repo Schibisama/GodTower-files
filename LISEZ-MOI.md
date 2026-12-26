@@ -1,6 +1,6 @@
-# GodTower – fichiers du jeu
+# Nemrath – fichiers du jeu
 
-Ce dépôt contient tout ce que le launcher GodTower installe chez les joueurs.
+Ce dépôt contient tout ce que le launcher Nemrath installe chez les joueurs.
 
 - `client/mods/` : nos propres mods (ex. `bestiaire-x.y.z.jar`). Pour mettre à jour un mod : remplacer le fichier, puis pousser sur `main`.
 - `launcher-settings.json` : version de Minecraft et de NeoForge, adresse du serveur (`server`), et les mods externes (`external`) que le launcher télécharge depuis leur source officielle (Modrinth). Ces mods ne sont jamais copiés dans ce dépôt (licences).
