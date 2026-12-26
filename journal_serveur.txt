@@ -1,7 +1,6 @@
-Envoi du 26/12/2026 22:16 UTC (497ffc9765a74fc26996b1acb8dc2f24d65f5734)
+Envoi du 26/12/2026 22:38 UTC (a6573f84ccb21bdbc7b8f6d82368c21e9bb3016f)
 Empreinte SFTP : 1 cle(s) lue(s) dans le secret, correspond au serveur : oui
 A envoyer : armes-0.100.2.jar bestiaire-0.179.0.jar voix-0.3.3.jar FarmersDelight-1.21.1-1.3.4.jar alcocraft-1.3.3-mc1.21.1-neoforge.jar
-Retires : bestiaire-0.178.1.jar
 Mods sur le serveur : 13 ; nos mods y sont tous : oui
 Icone du serveur envoyee.
 Description du serveur mise a jour.
