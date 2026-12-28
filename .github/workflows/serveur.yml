@@ -76,18 +76,11 @@ jobs:
               case "$r" in armes-*.jar|bestiaire-*.jar|voix-*.jar|FarmersDelight-*.jar|alcocraft-*.jar)
                 case " $nouveaux " in *" $r "*) ;; *) vieux="$vieux $r"; cmds="$cmds; rm $r";; esac;;
                 # mods retirés du jeu (remplacés par le Bestiaire)
-                forcemaster_rpg-*.jar|SimplyTooltips-*.jar|additional_rpg_jewelry-*.jar|archers-*.jar|archers_expansion-*.jar|architectury-*.jar|armor_model_api-*.jar|bards_rpg-*.jar|berserker_rpg-*.jar|bundle-api-*.jar|critical_strike-*.jar|elemental_wizards_rpg-*.jar|fzzy_config-*.jar|jewelry-*.jar|kotlinforforge-*.jar|mrpg-lib-*.jar|paladins-*.jar|ranged_weapon_api-*.jar|relics-*.jar|rogues-*.jar|runes-*.jar|shield_api-*.jar|simplyswords-*.jar|skill_tree-*.jar|spell_engine-*.jar|spell_power-*.jar|structure_pool_api-*.jar|wizards-*.jar|puffish_skills-*.jar) vieux="$vieux $r"; cmds="$cmds; rm $r";;
+                forcemaster_rpg-*.jar|SimplyTooltips-*.jar|additional_rpg_jewelry-*.jar|archers-*.jar|archers_expansion-*.jar|architectury-*.jar|armor_model_api-*.jar|bards_rpg-*.jar|berserker_rpg-*.jar|bundle-api-*.jar|critical_strike-*.jar|elemental_wizards_rpg-*.jar|fzzy_config-*.jar|jewelry-*.jar|kotlinforforge-*.jar|mrpg-lib-*.jar|paladins-*.jar|ranged_weapon_api-*.jar|relics-*.jar|rogues-*.jar|runes-*.jar|shield_api-*.jar|simplyswords-*.jar|skill_tree-*.jar|spell_engine-*.jar|spell_power-*.jar|structure_pool_api-*.jar|wizards-*.jar|puffish_skills-*.jar|xaeroworldmap-*.jar|xaerolib-*.jar) vieux="$vieux $r"; cmds="$cmds; rm $r";;
               esac
             done
             set +f
             if [ -n "$vieux" ]; then echo "Retires :$vieux"; lftp -c "$cmds"; fi
-            # Xaero's World Map : pris a sa source officielle (jamais copie dans ce depot), empreinte verifiee, envoye une seule fois
-            X=xaeroworldmap-neoforge-1.21.1-1.47.0.jar
-            if ! printf '%s\n' "$liste" | grep -qxF "$X"; then
-              curl -sfL -m 120 -o "/tmp/$X" "https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/$X" && echo "2936c9cb9dfbdab145fe6f1e8ae2c68915246a5f  /tmp/$X" | sha1sum -c --quiet || { echo "Carte du monde : fichier absent ou different."; exit 1; }
-              c="$ouvrir; put /tmp/$X -o $X"; for r in $(printf '%s\n' "$liste" | grep -xE 'xaeroworldmap-[A-Za-z0-9._+-]+\.jar' || true); do c="$c; rm $r"; done
-              lftp -c "$c" && echo "Carte du monde envoyee."
-            fi
             # le journal est public : on compte les mods du serveur sans les nommer
             la=$(lftp -c "$ouvrir; cls -1" | tr -d '\r'); manque=""; for n in $nouveaux; do printf '%s\n' "$la" | grep -qxF "$n" || manque="$manque $n"; done
             echo "Mods sur le serveur : $(printf '%s\n' "$la" | grep -c '\.jar$') ; nos mods y sont tous : $([ -z "$manque" ] && echo oui || echo "NON, manque$manque")"
