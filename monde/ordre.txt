@@ -1,2 +1,2 @@
-mode=cle
-# ville de Nemrath, 29/12 : cle des plans, 2e lancement
+mode=nemrathessai
+# ville de Nemrath, 29/12 : essai sur une copie, lecture seule
