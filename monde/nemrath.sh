@@ -4,18 +4,20 @@
 # mode=nemrathessai : lecture seule, pose la ville sur une copie prise sur le serveur ouvert et la controle.
 # mode=nemrath : arret, sauvegarde (monde touche, fiches), pose, controle, envoi verifie, echange, relance. Rien n'est echange si un controle rate.
 # Plans chiffres : monde/nemrath.bin (AES) et monde/nemrath.cle (cle AES chiffree en RSA). Journal public : des comptes seulement.
-set -euo pipefail
+set -Eeuo pipefail; trap 'echo "Arret inattendu, ligne $LINENO"' ERR
 mode=$1; fin() { echo "$1"; exit 1; }
 [ -n "$EMPREINTE" ] || fin "Empreinte SFTP absente : arret."
-sudo apt-get install -y -qq lftp > /dev/null 2>&1; python3 -m venv /tmp/ve > /dev/null; /tmp/ve/bin/pip install -q numpy==2.2.6 scipy==1.15.3 > /dev/null 2>&1; export PATH=/tmp/ve/bin:$PATH
-python3 -I -c 'import numpy, scipy.ndimage' || fin "Outils de calcul absents : rien n'est change."
+for i in 1 2 3; do command -v lftp > /dev/null && break; timeout 100 sudo apt-get install -y -qq lftp > /dev/null 2>&1 || timeout 100 sudo apt-get update -qq > /dev/null 2>&1 || true; done; command -v lftp > /dev/null || fin "lftp introuvable : rien n'est change."
+[ "$mode" = cle ] || { python3 -m venv /tmp/ve > /dev/null; /tmp/ve/bin/pip install -q numpy==2.2.6 scipy==1.15.3 > /dev/null 2>&1 || true; export PATH=/tmp/ve/bin:$PATH
+python3 -I -c 'import numpy, scipy.ndimage' || fin "Outils de calcul absents : rien n'est change."; }
+echo "Outils prets."
 if [ "${PORT:-22}" = "22" ]; then nom="$HOTE"; else nom="[$HOTE]:$PORT"; fi
 mkdir -p ~/.ssh; printf '%s\n' "$EMPREINTE" | grep -oE '(ssh-[a-z0-9-]+|ecdsa-sha2-[a-z0-9-]+) [A-Za-z0-9+/=]+' | sed "s|^|$nom |" > ~/.ssh/known_hosts; chmod 600 ~/.ssh/known_hosts
 S() { lftp -c "set cmd:fail-exit yes; set sftp:auto-confirm no; set net:max-retries 4; set net:timeout 40; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; $1"; }
 liste() { S "cls -1 $1" | tr -d '\r' | sed 's|/$||; s|.*/||'; }
 T=$(mktemp -d); K=/nemrath.cle.pem; racine=$(liste "/")
 if [ "$mode" = cle ]; then
-  if ! printf '%s\n' "$racine" | grep -qx "${K#/}"; then openssl genrsa -out "$T/k" 3072 2> /dev/null; S "put $T/k -o $K; chmod 600 $K" > /dev/null; else S "get $K -o $T/k" > /dev/null; fi
+  if ! printf '%s\n' "$racine" | grep -qx "${K#/}"; then openssl genrsa -out "$T/k" 3072 2> /dev/null; S "put $T/k -o $K" > /dev/null; S "chmod 600 $K" > /dev/null 2>&1 || true; else S "get $K -o $T/k" > /dev/null; fi
   echo "Moitie publique :"; openssl rsa -in "$T/k" -pubout 2> /dev/null; exit 0
 fi
 S "get $K -o $T/k" > /dev/null; mkdir "$T/p"; openssl pkeyutl -decrypt -inkey "$T/k" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in monde/nemrath.cle -out "$T/aes"; openssl enc -d -aes-256-cbc -pbkdf2 -pass "file:$T/aes" -in monde/nemrath.bin | tar xz -C "$T/p"; P=$T/p; echo "Plans ouverts."
@@ -63,7 +65,7 @@ echange=1
 for d in region entities poi; do [ -d "$N/$d" ] || continue; for f in $(ls "$N/$d"); do
   for t in 1 2 3; do if S "rm -f /$M/$d/$f; mv /$M/nemrath_neuf/$d/$f /$M/$d/$f" > /dev/null 2>&1; then break; elif ! S "cls -1 /$M/nemrath_neuf/$d/$f" > /dev/null 2>&1; then break; fi; sleep 5; done
 done; done
-S "mirror --parallel=6 --include-glob *.mca /$M/region $T/fin" > /dev/null; for f in $(ls "$N/region"); do cmp -s "$N/region/$f" "$T/fin/$f" || fin "ATTENTION : $f n'est pas en place, serveur laisse arrete (anciens dans la sauvegarde)."; done
+mkdir -p "$T/fin"; c=""; for f in $(ls "$N/region"); do c="$c; get /$M/region/$f -o $T/fin/$f"; done; S "${c#; }" > /dev/null; for f in $(ls "$N/region"); do cmp -s "$N/region/$f" "$T/fin/$f" || fin "ATTENTION : $f n'est pas en place, serveur laisse arrete (anciens dans la sauvegarde)."; done
 S "rm -r /$M/nemrath_neuf; put $T/a/level.dat -o /$M/level.dat; mirror -R --no-perms $T/a/playerdata /$M/playerdata" > /dev/null
 dt=$(liste "/$M/data/"); S "mkdir $B/data" > /dev/null
 for f in bestiaire_repousse bestiaire_couchages bestiaire_campements chunks raids; do if printf '%s\n' "$dt" | grep -qx "$f.dat"; then S "mv /$M/data/$f.dat $B/data/$f.dat" > /dev/null; fi; done
