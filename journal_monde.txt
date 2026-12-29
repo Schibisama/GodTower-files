@@ -1,36 +1,41 @@
-Monde, 29/12/2026 05:02 UTC
+Monde, 29/12/2026 05:09 UTC
 Outils prets.
 Plans ouverts.
-Fichiers pris : 55
+Fichiers pris : 60
 relief lu : colonnes absentes 0, morceaux de l'ancienne ville 6982
- -896    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0
- -832    0    0    0    0    0    0   -1    1   -2    0    1    0    0    0    0    1    0    0    0    0    0    1    1    0    0    0    0    0    0    0    0    0    0
- -768    0    0    0    1    1    0   -3    3   -3    0    3    0    0    0    0    7    5    0    0    1    0    1    4    0    0    3    2    1    1    0    0    0    0
- -704    0    0    0    1    3    2   -5   -3   -7   -1    1    2    2   -1   -1   14   18   -1    0    1   -1    0    5   -2    0    5    4    2    2    0    0    0    0
- -640    0    1    2    3    6    5   -6   .    .    .    .    .     2   -4   -1    7   44    0   -1   -1    1   .    .    -3   -2    6    5    0    2    0    0    0    0
- -576    0    2    5    7    6   .    .    .    .    .    .    .    .    -3   -1    1   .    .    .    .    .    .    .    .    .    .     5    0    0    0    0    0    0
- -512    3    5    6    7   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .     4    2    0    0    0    0
- -448    0    6    6  -14   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .     1    1    0    0    0    0
- -384    1    1   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .     0    0    0    0    0    0
- -320    3   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .     0    0    0    0    0    0
- -256    4   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .     0    0    0    0    0    0
- -192    4   -4   -6   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .   -55   -9    0    0    0    0    0
- -128   -4  -12   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .   -45   -3    0    0    0    0    0
-  -64   -5   -7   -8   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .     0    0    0    0    0    0    0
-    0   -4   -6   -4   -4   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .     1    0   15   13    5    6    0
-   64   -6   -7  -10  -19   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .     0    0    0    0    0    0    0
-  128  -11  -16  -12   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .     1    0    0    0    0    0    0
-  192  -10  -15   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .     0    0    0    0    0    0    0
-  256    0   -1   -1   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    -1    0    0    0    0    0    0
-  320    0   -1   -4   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    -1   -1    0    0    0    0    0
-  384   -5   -6   -5   -5   .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .     0    0    0    0    0    0    0
-  448   -7  -10  -12   .    .    .    .    .    .    .    .    .    .    .    .    .   -46   .    .    .    .    .    .    .    .    .     8    4    0   -2   -1   -1    0
-  512   -9  -14   .    .    .    .    .    .    .    .    .    .    .    .    .    .   -47   .    .    .    .    .    .    .    .    .     9   -2    0   -4   -3   -2    0
-  576   -6  -10   .    .    .    .    .    .    .    .    .    .    .    .    .   -41  -31  -42   .    .    .    .    .    .    .    .    .    .    -6   -6   -4   -2    0
-  640   -9  -11   .    .    .    .    .    .    .    .    .    .    .    .    .   -27  -22  -22  -26   .    .    .    .    .    .    .    .    .    .   -10   -7   -3   -1
-  704   -7   .    .    .    .    .    .    .    .    .    .    .    .    .   -31  -23  -17  -14  -18  -21  -25  -20  -23   .    .    .    .    .    .   -19   -8   -3    0
-  768  -16   .    .    .    .    .    .    .    .    .    .    .   -25  -20  -19  -17  -12   -8  -11  -14  -11   -8  -14  -21  -28  -32  -25  -26  -26  -20  -13   -4    0
-  832  -15  -17  -16  -15  -16  -35  -25  -23  -27  -18  -16  -16  -10   -7   -6   -7   -6   -3   -5   -6   -5   -6   -9  -14  -17  -20  -15  -18  -17  -13   -7   -2    0
-  896   -9  -10   -9   -8   -9  -21  -16  -14  -15   -5   -2   -4   -4   -2   -2   -2   -2   -2   -2   -2   -2   -2   -4   -6   -7   -9   -7   -9   -8   -5   -2    3    0
-  960   -4   -4   -4   -3   -3   -9    0    3    0   -3   -4   -5   -5   -2    0    0    0    0    0    0    0    0   -2   -2   -2   -2   -2   -2   -2    0    1    4    3
- 1024   -1   -1   -1   -1   -1    5    5   -1   -2   -1   -1   -1   -1    0    0    0    0    0    0    0    0    0    0    0   -2   -2   -2    0    0    0    0    1    4
+vrai monde : 3664182 colonnes à remettre au naturel, ancienne ville au bord : False
+grande rivière gardée 34143 niveaux [73. 74. 75. 76. 77. 78. 79. 80. 81.]
+coeur 1226327 bande 2359529 distance libre min au coeur 62.22539674441618
+route : 541 blocs, y 161 -> 80, pente la plus forte 0.34
+fonds relevés hors de l'eau 0
+marche au bord de la zone : max 2  part > 2 blocs 0.000
+marches dans la bande : > 1 bloc 0.6 %, > 4 blocs 0.06 %, max 17
+colonnes touchées 4244115 eau 139213 chemin 2856
+sapins 14535, chênes, bouleaux et rochers de la bande 4357, blocs 6710522
+bord comparé : 135277 colonnes, écart nul 100.0 %, 1 bloc au plus 100.0 %, plus de 3 blocs 0.00 %
+sapins 14535, chênes, bouleaux et rochers de la bande 4357, blocs 6710522
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/tmp/tmp.bexbiRxRwh/p/nemrath_poser.py", line 170, in region
+    b, m = terrain(k, pieds); n += m
+           ~~~~~~~^^^^^^^^^^
+  File "/tmp/tmp.bexbiRxRwh/p/nemrath_poser.py", line 111, in terrain
+    cx, cz = cle; c = N.nbt_lit(MOR[cle]); assert c['Status'][1] == b'minecraft:full', c['Status']; ss, y0, pal, V = lire_blocs(c); n = C(); ox, oz = G['o']; ex = cz * 16 - oz, cx * 16 - ox; part = np.zeros((16, 16), int); dans = 0 <= ex[0] < G['part'].shape[0] and 0 <= ex[1] < G['part'].shape[1]
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (8, b'full')
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/tmp.bexbiRxRwh/p/nemrath_poser.py", line 194, in <module>
+    for n, k, v in pool.imap_unordered(region, R): t += n; m += k; vus += v
+                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 873, in next
+    raise value
+AssertionError: (8, b'full')
+Arret inattendu, ligne 40
