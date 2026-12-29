@@ -1,14 +1,6 @@
-Monde, 29/12/2026 04:43 UTC
-Outils prets.
-Moitie publique :
------BEGIN PUBLIC KEY-----
-MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAodiSUczxAfTFhXOKCPrS
-x2wWVu5o4MQLxnyIfbtHMtsApIlv8PC5EVCpJkPUCJHgZyAIztc+EQFtuLUePAje
-2kz6cgUB+yYoa0GZ2x1ne/pyZPYn8Y6NuacJqX1YGJTFwRAUljQyyuhF/naj/Dxd
-k2ma8uFtlrDf2AULS4aHI5GkFTU8DHgRLGHE0MYaI66YVVIT6HisB8rOFvKlYAek
-mcgkEGYDuwtmGeZZirnqKgivmGxm/Iwh/apRjwn7z3YJcfobbH02+A/5pUIXXZg6
-2Qz3nJ8ePsIse0FV65rtgpSAgMM2cMNWf27ptZmNiBB9yVZKXBgfW4THtUu6obtY
-pYl5JBtQIKXs5DpPLKfJcX0NfTIYrnAA0r4z4XERIsRFVULjiHFfrzPInGzeRKgz
-zXt+crQVRG+PQzW+vR+hw2Du+drTZvPjGua2heyqWcnEUOcJGdsFG5ceG5SmuxKz
-qu32uxKlpgaxjGkLfUXxYIeEAtzN6IPxjR0JC1SwGPCzAgMBAAE=
------END PUBLIC KEY-----
+Monde, 29/12/2026 04:48 UTC
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import numpy, scipy.ndimage
+ModuleNotFoundError: No module named 'numpy'
+Outils de calcul absents : rien n'est change.
