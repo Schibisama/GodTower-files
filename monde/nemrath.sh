@@ -8,7 +8,7 @@ set -Eeuo pipefail; trap 'echo "Arret inattendu, ligne $LINENO"' ERR
 mode=$1; fin() { echo "$1"; exit 1; }
 [ -n "$EMPREINTE" ] || fin "Empreinte SFTP absente : arret."
 for i in 1 2 3; do command -v lftp > /dev/null && break; timeout 100 sudo apt-get install -y -qq lftp > /dev/null 2>&1 || timeout 100 sudo apt-get update -qq > /dev/null 2>&1 || true; done; command -v lftp > /dev/null || fin "lftp introuvable : rien n'est change."
-[ "$mode" = cle ] || { python3 -m venv /tmp/ve > /dev/null; /tmp/ve/bin/pip install -q numpy==2.2.6 scipy==1.15.3 > /dev/null 2>&1 || true; export PATH=/tmp/ve/bin:$PATH
+[ "$mode" = cle ] || { python3 -m venv /tmp/ve > /dev/null; /tmp/ve/bin/pip install -q numpy scipy 2>&1 | tail -3 || true; export PATH=/tmp/ve/bin:$PATH
 python3 -I -c 'import numpy, scipy.ndimage' || fin "Outils de calcul absents : rien n'est change."; }
 echo "Outils prets."
 if [ "${PORT:-22}" = "22" ]; then nom="$HOTE"; else nom="[$HOTE]:$PORT"; fi
