@@ -1,2 +1,2 @@
-mode=nemrathessai
-# ville de Nemrath, 29/12 : essai sur une copie, lecture seule, 4e lancement
+mode=nemrathlire
+# ville de Nemrath, 29/12 : relief reel, lecture seule

@@ -34,6 +34,7 @@ m = re.search(r'comparé : (\d+) colonnes, écart nul ([\d.]+) %, 1 bloc au plus
 PY
   python3 -I "$P/nemrath_poser.py" "$W" "$P/relief.npz" "$P/ville.npz" "$P/palette.json" "$P/bes.json" "$P/especes.bin" "$N"
   mkdir -p "$T/vu/region"; rm -f "$T"/vu/region/*; cp "$W"/region/*.mca "$T/vu/region/"; cp "$N"/region/*.mca "$T/vu/region/"; python3 -I "$P/nemrath_controle.py" "$T/vu" "$P/relief.npz" "$P/ville.npz" "$P/palette.json" | tee "$T/ctl"; grep -q "différents 0," "$T/ctl" || fin "La ville relue n'est pas celle du plan : rien n'est change."; }
+if [ "$mode" = nemrathlire ]; then prendre; python3 -I "$P/nemrath_lire.py" "$W" "$T/reel.npz" "$P/carte.npz"; exit 0; fi
 if [ "$mode" = nemrathessai ]; then
   prendre; poser; mkdir -p "$T/a/playerdata"; S "get /$M/level.dat -o $T/a/level.dat; mirror --include-glob *.dat /$M/playerdata $T/a/playerdata" > /dev/null; python3 -I monde/adapter.py "$T/a/level.dat" "$T/a/playerdata"
   echo "Taille du monde : $(S "du -sm /$M" | awk '{print $1}' | tail -1) Mo. Essai fini, rien n'a change."; exit 0
