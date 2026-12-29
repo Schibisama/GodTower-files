@@ -1,2 +1,2 @@
 mode=nemrathessai
-# ville de Nemrath, 29/12 : essai sur une copie, morceaux jamais visites
+# ville de Nemrath, 29/12 : essai sur une copie, morceaux de WorldPainter, 6e lancement
