@@ -1,4 +1,4 @@
-Monde, 29/12/2026 05:09 UTC
+Monde, 29/12/2026 05:13 UTC
 Outils prets.
 Plans ouverts.
 Fichiers pris : 60
@@ -20,22 +20,25 @@ Traceback (most recent call last):
   File "/usr/lib/python3.14/multiprocessing/pool.py", line 125, in worker
     result = (True, func(*args, **kwds))
                     ~~~~^^^^^^^^^^^^^^^
-  File "/tmp/tmp.bexbiRxRwh/p/nemrath_poser.py", line 170, in region
+  File "/tmp/tmp.vNtoAMEp5u/p/nemrath_poser.py", line 181, in region
     b, m = terrain(k, pieds); n += m
            ~~~~~~~^^^^^^^^^^
-  File "/tmp/tmp.bexbiRxRwh/p/nemrath_poser.py", line 111, in terrain
-    cx, cz = cle; c = N.nbt_lit(MOR[cle]); assert c['Status'][1] == b'minecraft:full', c['Status']; ss, y0, pal, V = lire_blocs(c); n = C(); ox, oz = G['o']; ex = cz * 16 - oz, cx * 16 - ox; part = np.zeros((16, 16), int); dans = 0 <= ex[0] < G['part'].shape[0] and 0 <= ex[1] < G['part'].shape[1]
-                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: (8, b'full')
+  File "/tmp/tmp.vNtoAMEp5u/p/nemrath_poser.py", line 122, in terrain
+    cx, cz = cle; c = normal(N.nbt_lit(MOR[cle])); ss, y0, pal, V = lire_blocs(c); n = C(); ox, oz = G['o']; ex = cz * 16 - oz, cx * 16 - ox; part = np.zeros((16, 16), int); dans = 0 <= ex[0] < G['part'].shape[0] and 0 <= ex[1] < G['part'].shape[1]
+                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.vNtoAMEp5u/p/nemrath_poser.py", line 113, in normal
+    assert c['Status'][1] == b'minecraft:full' and c['DataVersion'][1] >= 3837, (c['Status'], c['DataVersion']); d = {q['Y'][1]: q for q in c['sections'][1][1]}; bi = [y for y in d if 'biomes' in d[y]]; assert bi
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ((8, b'minecraft:full'), (3, 2860))
 """
 
 The above exception was the direct cause of the following exception:
 
 Traceback (most recent call last):
-  File "/tmp/tmp.bexbiRxRwh/p/nemrath_poser.py", line 194, in <module>
+  File "/tmp/tmp.vNtoAMEp5u/p/nemrath_poser.py", line 205, in <module>
     for n, k, v in pool.imap_unordered(region, R): t += n; m += k; vus += v
                    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
   File "/usr/lib/python3.14/multiprocessing/pool.py", line 873, in next
     raise value
-AssertionError: (8, b'full')
+AssertionError: ((8, b'minecraft:full'), (3, 2860))
 Arret inattendu, ligne 40
