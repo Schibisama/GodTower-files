@@ -1,2 +1,2 @@
-mode=nemrathessai
-# ville de Nemrath, 29/12 : essai sur une copie, morceaux de WorldPainter, 6e lancement
+mode=nemrath
+# ville de Nemrath en ligne, 29/12, accord ecrit de Schibi

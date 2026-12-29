@@ -61,10 +61,12 @@ for i in $(seq 60); do if ouvert; then sleep 5; else break; fi; done; sleep 30
 if ouvert; then fin "Le serveur ne reste pas arrete."; fi; echo "Serveur arrete."
 prendre; poser
 mkdir -p "$T/a/playerdata"; S "get /$M/level.dat -o $T/a/level.dat; mirror --include-glob *.dat /$M/playerdata $T/a/playerdata" > /dev/null; cp -r "$T/a" "$T/avant"
-# sauvegarde sur le serveur : tous les fichiers de monde qui vont changer (les 25 du coin de la ville), level.dat, fiches et listes de places
-S "mkdir $B; mkdir $B/playerdata; mirror -R --no-perms $T/avant/playerdata $B/playerdata; put $T/avant/level.dat -o $B/level.dat" > /dev/null
-for d in region entities poi; do S "mkdir $B/$d; mirror -R --parallel=6 --no-perms $W/$d $B/$d" > /dev/null; done
-S "mirror --parallel=6 $B $T/relu" > /dev/null; for d in region entities poi; do diff -rq "$W/$d" "$T/relu/$d" > /dev/null || fin "Sauvegarde incomplete."; done; diff -rq "$T/avant/playerdata" "$T/relu/playerdata" > /dev/null || fin "Sauvegarde des fiches incomplete."; echo "Sauvegarde faite et relue."
+# sauvegarde COMPLETE du monde et des fiches, sur le serveur ; tailles comparees partout, fichiers qui vont changer relus octet par octet
+S "mirror --parallel=8 --no-perms /$M $T/tout" > /dev/null; for d in region entities poi; do for f in $(ls "$W/$d" 2>/dev/null); do cmp -s "$W/$d/$f" "$T/tout/$d/$f" || fin "Copie du monde incomplete."; done; done; echo "Monde copie : $(du -sm "$T/tout" | cut -f1) Mo, $(find "$T/tout" -type f | wc -l) fichiers"
+S "mkdir $B; mirror -R --parallel=8 --no-perms $T/tout $B/monde" > /dev/null || fin "Sauvegarde refusee (place ?)."
+S "mirror -R --dry-run --ignore-time --no-perms $T/tout $B/monde" > "$T/reste" || fin "Sauvegarde illisible."; [ "$(grep -cE '^(get|put)' "$T/reste" || true)" = 0 ] || fin "Sauvegarde incomplete."
+for d in region entities poi; do c=""; mkdir -p "$T/relu/$d"; for f in $(ls "$W/$d" 2>/dev/null); do c="$c; get $B/monde/$d/$f -o $T/relu/$d/$f"; done; [ -z "$c" ] || S "${c#; }" > /dev/null; diff -rq "$W/$d" "$T/relu/$d" > /dev/null || fin "Sauvegarde abimee."; done
+S "mirror $B/monde/playerdata $T/relu/playerdata; get $B/monde/level.dat -o $T/relu/level.dat" > /dev/null; diff -rq "$T/tout/playerdata" "$T/relu/playerdata" > /dev/null && cmp -s "$T/tout/level.dat" "$T/relu/level.dat" || fin "Sauvegarde des fiches abimee."; rm -rf "$T/tout"; echo "Sauvegarde complete faite et verifiee."
 python3 -I monde/adapter.py "$T/a/level.dat" "$T/a/playerdata" || fin "Fiches illisibles."
 S "mkdir /$M/nemrath_neuf; mirror -R --parallel=6 --no-perms $N /$M/nemrath_neuf" > /dev/null; S "mirror --parallel=6 /$M/nemrath_neuf $T/relu2" > /dev/null; diff -rq "$N" "$T/relu2" > /dev/null || fin "Envoi incomplet ou abime."; echo "Envoi verifie, fichier par fichier : $(find "$N" -name '*.mca' | wc -l)"
 echange=1
