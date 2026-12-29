@@ -3,7 +3,7 @@
   python3 -I adapter.py <level.dat> <dossier playerdata>     (remplace les fichiers, relus et compares avant)
 level.dat : point de depart, bordure, paquets de donnees. Joueurs : seulement leur place dans l'ancien monde."""
 import sys, os, struct, gzip, glob
-DEP = (-467, 56, -164); BORD = (-512.0, 0.0, 10240.0); PAQUETS = ['file/godtower_biomes', 'file/worldpainter.zip']
+DEP = (-333, 162, -84); BORD = (-512.0, 0.0, 10240.0); PAQUETS = ['file/godtower_biomes', 'file/worldpainter.zip']
 FMT = {1: '>b', 2: '>h', 3: '>i', 4: '>q', 5: '>4s', 6: '>8s'}; PAS = {7: 1, 11: 4, 12: 8}
 def lit(b, p, t):
     if t in FMT: return struct.unpack_from(FMT[t], b, p)[0], p + struct.calcsize(FMT[t])
@@ -59,7 +59,7 @@ def joueur(v):
 if __name__ == '__main__':
     lev, pd = sys.argv[1:3]; r = lire(lev); d = r[b'Data'][1]
     for k, x in zip((b'SpawnX', b'SpawnY', b'SpawnZ'), DEP): d[k] = (3, x)
-    d[b'SpawnAngle'] = (5, struct.pack('>f', -180.0)); d[b'BorderCenterX'] = (6, D(BORD[0])); d[b'BorderCenterZ'] = (6, D(BORD[1]))
+    d[b'SpawnAngle'] = (5, struct.pack('>f', 0.0)); d[b'BorderCenterX'] = (6, D(BORD[0])); d[b'BorderCenterZ'] = (6, D(BORD[1]))
     d[b'BorderSize'] = d[b'BorderSizeLerpTarget'] = (6, D(BORD[2])); d[b'BorderSizeLerpTime'] = (4, 0)
     p = d[b'DataPacks'][1]; en = p[b'Enabled'][1][1]
     for x in PAQUETS:
