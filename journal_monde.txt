@@ -1,4 +1,4 @@
-Monde, 29/12/2026 05:13 UTC
+Monde, 29/12/2026 05:20 UTC
 Outils prets.
 Plans ouverts.
 Fichiers pris : 60
@@ -14,31 +14,16 @@ colonnes touchées 4244115 eau 139213 chemin 2856
 sapins 14535, chênes, bouleaux et rochers de la bande 4357, blocs 6710522
 bord comparé : 135277 colonnes, écart nul 100.0 %, 1 bloc au plus 100.0 %, plus de 3 blocs 0.00 %
 sapins 14535, chênes, bouleaux et rochers de la bande 4357, blocs 6710522
-multiprocessing.pool.RemoteTraceback: 
-"""
-Traceback (most recent call last):
-  File "/usr/lib/python3.14/multiprocessing/pool.py", line 125, in worker
-    result = (True, func(*args, **kwds))
-                    ~~~~^^^^^^^^^^^^^^^
-  File "/tmp/tmp.vNtoAMEp5u/p/nemrath_poser.py", line 181, in region
-    b, m = terrain(k, pieds); n += m
-           ~~~~~~~^^^^^^^^^^
-  File "/tmp/tmp.vNtoAMEp5u/p/nemrath_poser.py", line 122, in terrain
-    cx, cz = cle; c = normal(N.nbt_lit(MOR[cle])); ss, y0, pal, V = lire_blocs(c); n = C(); ox, oz = G['o']; ex = cz * 16 - oz, cx * 16 - ox; part = np.zeros((16, 16), int); dans = 0 <= ex[0] < G['part'].shape[0] and 0 <= ex[1] < G['part'].shape[1]
-                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/tmp.vNtoAMEp5u/p/nemrath_poser.py", line 113, in normal
-    assert c['Status'][1] == b'minecraft:full' and c['DataVersion'][1] >= 3837, (c['Status'], c['DataVersion']); d = {q['Y'][1]: q for q in c['sections'][1][1]}; bi = [y for y in d if 'biomes' in d[y]]; assert bi
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: ((8, b'minecraft:full'), (3, 2860))
-"""
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/tmp/tmp.vNtoAMEp5u/p/nemrath_poser.py", line 205, in <module>
-    for n, k, v in pool.imap_unordered(region, R): t += n; m += k; vus += v
-                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
-  File "/usr/lib/python3.14/multiprocessing/pool.py", line 873, in next
-    raise value
-AssertionError: ((8, b'minecraft:full'), (3, 2860))
-Arret inattendu, ligne 40
+morceaux réécrits 17237
+  blocs de la ville                            72868651
+  blocs-entités de l'ancienne ville retirés    49212
+  blocs-entités posés                          82218
+  branches gardées                             36043
+  branches retirées                            39895
+  colonnes                                     4244115
+  entities retirés                             747
+  morceaux                                     17237
+  poi retirés                                  1429
+identiques 72868651, différents 0, blocs-entités 82218, lumière faite {0: 2567}
+Fiches relues : 2 joueurs, dont 1 ramenes au depart ; places de retour corrigees : 4
+Taille du monde : 3345 Mo. Essai fini, rien n'a change.
