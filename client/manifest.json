@@ -1,5 +1,5 @@
 {
- "version": "2026-12-29T05:24:29.923Z",
+ "version": "2026-12-29T11:25:23.619Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -14,9 +14,9 @@
    "size": 445692
   },
   {
-   "path": "mods/armes-0.100.7.jar",
-   "sha1": "18961aeeb35903c1add7a75bb622dd0fd0ca2f55",
-   "size": 21999603
+   "path": "mods/armes-0.100.8.jar",
+   "sha1": "4297a4496e7a7fb31760871ca243e19561d38b65",
+   "size": 21999619
   },
   {
    "path": "mods/bendy-lib-neoforge-5.1.3.jar",
@@ -24,9 +24,9 @@
    "size": 38125
   },
   {
-   "path": "mods/bestiaire-0.210.0.jar",
-   "sha1": "c6cbb61c7f5b667e5d973adcb120102de41b435d",
-   "size": 93926934
+   "path": "mods/bestiaire-0.211.0.jar",
+   "sha1": "87095f528d1bbf3e748adc16300e66630b71de07",
+   "size": 93931963
   },
   {
    "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
