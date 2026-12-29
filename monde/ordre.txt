@@ -1,2 +1,2 @@
-mode=nemrathlire
-# ville de Nemrath, 29/12 : relief reel, lecture seule
+mode=nemrathessai
+# ville de Nemrath, 29/12 : essai sur une copie, relief refait d apres le vrai monde

@@ -24,9 +24,14 @@ S "get $K -o $T/k" > /dev/null; mkdir "$T/p"; openssl pkeyutl -decrypt -inkey "$
 S "get /server.properties -o $T/sp" > /dev/null; M=$(tr -d '\r' < "$T/sp" | sed -n 's/^level-name=//p'); M=${M:-world}; : > "$T/sp"
 [[ "$M" =~ ^[A-Za-z0-9_-]+$ ]] || fin "Nom du monde inattendu : arret."
 la=$(liste "/$M/"); printf '%s\n' "$la" | grep -qx level.dat || fin "Dossier du monde introuvable : arret."
-W=$T/w; N=$T/neuf; F=""; for x in -3 -2 -1 0 1; do for z in -2 -1 0 1 2; do F="$F r.$x.$z.mca"; done; done
+W=$T/w; N=$T/neuf; F=""; for x in -4 -3 -2 -1 0 1; do for z in -2 -1 0 1 2; do F="$F r.$x.$z.mca"; done; done
 prendre() { rm -rf "$W" "$N"; mkdir -p "$W" "$N"; local d f c; for d in region entities poi; do mkdir -p "$W/$d"; if printf '%s\n' "$la" | grep -qx "$d"; then l=$(liste "/$M/$d/"); c=""; for f in $F; do if printf '%s\n' "$l" | grep -qxF "$f"; then c="$c; get /$M/$d/$f -o $W/$d/$f"; fi; done; [ -z "$c" ] || S "${c#; }" > /dev/null; fi; done; echo "Fichiers pris : $(find "$W" -name '*.mca' | wc -l)"; }
 poser() {
+  python3 -I "$P/nemrath_lire.py" "$W" "$T/reel.npz"; python3 -I "$P/nemrath_relief.py" "$P/carte.npz" "$P/sol.npz" "$P/relief.npz" "$T/reel.npz" | tee "$T/rel"
+  python3 -I - "$T/rel" <<'PY' || fin "Le raccord avec le monde n'est pas bon : rien n'est change."
+import re, sys
+s = open(sys.argv[1], encoding='utf-8').read(); m = re.search(r'marche au bord de la zone : max (\d+)  part > 2 blocs ([\d.]+)', s); sys.exit(0 if m and float(m[2]) < .02 and 'au bord : False' in s else 1)
+PY
   python3 -I "$P/nemrath_poser.py" "$W" "$P/relief.npz" "$P/ville.npz" "$P/palette.json" "$P/bes.json" "$P/especes.bin" "$N" voir | tee "$T/bord"
   python3 -I - "$T/bord" <<'PY' || fin "Le bord du monde ne ressemble pas a nos cartes : rien n'est change."
 import re, sys
