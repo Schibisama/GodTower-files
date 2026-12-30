@@ -61,11 +61,19 @@ jobs:
               n=$(basename "$f")
               if [ -f "$f" ] && [[ "$n" =~ ^[A-Za-z0-9._+-]+\.jar$ ]]; then nouveaux="$nouveaux $n"; fi
             done
+            # Distant Horizons (paysage lointain) et Chunky (preparation de la carte) : pris sur Modrinth, jamais copies dans ce depot ; empreinte verifiee,
+            # envoyes seulement s'ils manquent (ne jamais reecrire un mod pendant que le serveur s'en sert)
+            autres=""; mkdir -p /tmp/autres; deja=$(lftp -c "$ouvrir; cls -1" | tr -d '\r')
+            for l in "796018fcae060183766e11ae803f8064c722b9e3 uCdwusMi/versions/tEprc6zx/DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar" "ab0c74743a653020fe2dfc4986b43e893947f3e9 fALzjamp/versions/LuFhm4eU/Chunky-NeoForge-1.4.23.jar"; do
+              h=${l%% *}; u=${l#* }; n=${u##*/}; if printf '%s\n' "$deja" | grep -qxF "$n"; then continue; fi
+              if curl -fsSL -m 120 -A nemrath-serveur -o "/tmp/autres/$n" "https://cdn.modrinth.com/data/$u" && echo "$h  /tmp/autres/$n" | sha1sum -c --quiet; then autres="$autres $n"; else echo "Telechargement refuse : $n"; fi
+            done
             echo "A envoyer :$nouveaux"
             # 1) envoyer les nouveaux jars
             cmds="$ouvrir"
             for n in $nouveaux; do cmds="$cmds; put client/mods/$n -o $n"; done
-            lftp -c "$cmds"
+            for n in $autres; do cmds="$cmds; put /tmp/autres/$n -o $n"; done
+            lftp -c "$cmds"; [ -z "$autres" ] || echo "Mods ajoutes :$autres"
             # 2) retirer les anciennes versions de nos mods
             liste=$(lftp -c "$ouvrir; cls -1" | tr -d '\r')
             cmds="$ouvrir"; vieux=""

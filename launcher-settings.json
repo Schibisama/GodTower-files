@@ -51,6 +51,12 @@
       "url": "https://cdn.modrinth.com/data/AANobbMI/versions/Pb3OXVqC/sodium-neoforge-0.6.13%2Bmc1.21.1.jar",
       "sha1": "38af70fa4dc4b2aaac636e92fdba3bedd5a025e1",
       "size": 1162994
+    },
+    {
+      "path": "mods/DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/tEprc6zx/DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar",
+      "sha1": "796018fcae060183766e11ae803f8064c722b9e3",
+      "size": 30336220
     }
   ]
 }
