@@ -1,5 +1,5 @@
 {
- "version": "2026-12-30T07:37:16.093Z",
+ "version": "2026-12-30T11:02:37.435Z",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "managed": [
@@ -24,9 +24,9 @@
    "size": 38125
   },
   {
-   "path": "mods/bestiaire-0.217.0.jar",
-   "sha1": "f5eadefcaf51eec73560722d3370cfe399a6b446",
-   "size": 95772535
+   "path": "mods/bestiaire-0.218.0.jar",
+   "sha1": "2238d34162a951d98b4b6470dc27508da1166f18",
+   "size": 95783116
   },
   {
    "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
@@ -81,6 +81,12 @@
    "sha1": "38af70fa4dc4b2aaac636e92fdba3bedd5a025e1",
    "size": 1162994,
    "url": "https://cdn.modrinth.com/data/AANobbMI/versions/Pb3OXVqC/sodium-neoforge-0.6.13%2Bmc1.21.1.jar"
+  },
+  {
+   "path": "mods/DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar",
+   "sha1": "796018fcae060183766e11ae803f8064c722b9e3",
+   "size": 30336220,
+   "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/tEprc6zx/DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar"
   },
   {
    "path": "mods/godtower-chargement-1.0.1.jar",
