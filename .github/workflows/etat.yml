@@ -19,6 +19,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Preparation de la carte (paysage lointain)
         continue-on-error: true
+        timeout-minutes: 3
         shell: bash
         env:
           HOTE: ${{ secrets.SFTP_HOTE }}
@@ -27,13 +28,13 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.SFTP_MOT_DE_PASSE }}
           EMPREINTE: ${{ secrets.SFTP_EMPREINTE }}
         run: |
-          sudo apt-get install -y -qq lftp > /dev/null 2>&1; [ -n "$EMPREINTE" ] || exit 0
+          timeout 60 sudo apt-get install -y -qq lftp > /dev/null 2>&1; command -v lftp > /dev/null || exit 0; [ -n "$EMPREINTE" ] || exit 0
           if [ "${PORT:-22}" = "22" ]; then nom="$HOTE"; else nom="[$HOTE]:$PORT"; fi
           mkdir -p ~/.ssh; printf '%s\n' "$EMPREINTE" | grep -oE '(ssh-[a-z0-9-]+|ecdsa-sha2-[a-z0-9-]+) [A-Za-z0-9+/=]+' | sed "s|^|$nom |" > ~/.ssh/known_hosts; chmod 600 ~/.ssh/known_hosts
-          S() { lftp -c "set cmd:fail-exit yes; set sftp:auto-confirm no; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; $1"; }
+          S() { timeout 40 lftp -c "set cmd:fail-exit yes; set sftp:auto-confirm no; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; $1"; }
           M=$(S "cat /server.properties" 2>/dev/null | tr -d '\r' | sed -n 's/^level-name=//p'); M=${M:-world}; [[ "$M" =~ ^[A-Za-z0-9_-]+$ ]] || exit 0
           echo "CARTE $(S "cat /$M/bestiaire_lointain.txt" 2>/dev/null | head -1 | cut -c1-200)"
-          echo "CARTE fichier : $(S "cls -s --block-size=1048576 /$M/data/DistantHorizons.sqlite" 2>/dev/null | awk '{print $1}') Mo ; monde : $(S "du -sm /$M" 2>/dev/null | awk '{print $1}' | tail -1) Mo"
+          echo "CARTE fichier : $(S "cls -s --block-size=1048576 /$M/data/DistantHorizons.sqlite" 2>/dev/null | awk '{print $1}') Mo"
       - shell: bash
         run: |
           cat > /tmp/q.js <<'J'
