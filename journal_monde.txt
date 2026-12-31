@@ -1,7 +1,8 @@
-Monde, 31/12/2026 12:39 UTC
+Monde, 31/12/2026 13:35 UTC
 Outils prets.
 Plans ouverts.
-Fichiers pris : 36
+Serveur arrete.
+Fichiers pris : 38
 bord comparé : 64084 colonnes, écart nul 97.2 %, 1 bloc au plus 99.8 %, plus de 3 blocs 0.07 %, pire 9
     [3817  512] -9
     [3802  517] -9
@@ -24,5 +25,9 @@ morceaux réécrits 5018
   morceaux                                     5018
 branches des arbres voisins gardées 16
 identiques 467205880, différents 0, blocs-entités 241 sur 241, lumière faite {0: 5017}
+Sauvegarde de la zone faite et verifiee.
 joueurs posés sur le parvis : 0
-Taille du monde : 4956 Mo. Essai fini, rien n'a change.
+Envoi verifie, fichier par fichier : 9
+Ile en place.
+Serveur relance : demarrage termine 1 fois ; morceaux illisibles 0 ; plantage 0
+Anciens fichiers gardes dans sauvegarde_avant_ile.
