@@ -33,6 +33,7 @@ jobs:
           mkdir -p ~/.ssh; printf '%s\n' "$EMPREINTE" | grep -oE '(ssh-[a-z0-9-]+|ecdsa-sha2-[a-z0-9-]+) [A-Za-z0-9+/=]+' | sed "s|^|$nom |" > ~/.ssh/known_hosts; chmod 600 ~/.ssh/known_hosts
           S() { timeout 40 lftp -c "set cmd:fail-exit yes; set sftp:auto-confirm no; set net:max-retries 3; set net:timeout 30; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; $1"; }
           M=$(S "cat /server.properties" 2>/dev/null | tr -d '\r' | sed -n 's/^level-name=//p'); M=${M:-world}; [[ "$M" =~ ^[A-Za-z0-9_-]+$ ]] || exit 0
+          S "get /logs/latest.log -o /tmp/log" > /dev/null 2>&1; echo "TOUR en place : $(grep -aoE 'la Tour est sur son ile, portail (ferme|ouvert)' /tmp/log | tail -1) ; erreurs graves : $(grep -acE 'Preparing crash report|Encountered an unexpected' /tmp/log)"
           echo "CARTE $(S "cat /$M/bestiaire_lointain.txt" 2>/dev/null | head -1 | cut -c1-200)"
           echo "CARTE fichier : $(S "cls -s --block-size=1048576 /$M/data/DistantHorizons.sqlite" 2>/dev/null | awk '{print $1}') Mo"
       - shell: bash
