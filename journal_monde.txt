@@ -1,35 +1,28 @@
-Monde, 29/12/2026 05:39 UTC
+Monde, 31/12/2026 12:39 UTC
 Outils prets.
 Plans ouverts.
-Serveur arrete.
-Fichiers pris : 60
-relief lu : colonnes absentes 0, morceaux de l'ancienne ville 6982
-vrai monde : 3664182 colonnes à remettre au naturel, ancienne ville au bord : False
-grande rivière gardée 34143 niveaux [73. 74. 75. 76. 77. 78. 79. 80. 81.]
-coeur 1226327 bande 2359529 distance libre min au coeur 62.22539674441618
-route : 541 blocs, y 161 -> 80, pente la plus forte 0.34
-fonds relevés hors de l'eau 0
-marche au bord de la zone : max 2  part > 2 blocs 0.000
-marches dans la bande : > 1 bloc 0.6 %, > 4 blocs 0.06 %, max 17
-colonnes touchées 4244115 eau 139213 chemin 2856
-sapins 14535, chênes, bouleaux et rochers de la bande 4357, blocs 6710522
-bord comparé : 135277 colonnes, écart nul 100.0 %, 1 bloc au plus 100.0 %, plus de 3 blocs 0.00 %
-sapins 14535, chênes, bouleaux et rochers de la bande 4357, blocs 6710522
-morceaux réécrits 17237
-  blocs de la ville                            72868651
-  blocs-entités de l'ancienne ville retirés    49212
-  blocs-entités posés                          82218
-  branches gardées                             36043
-  branches retirées                            39895
-  colonnes                                     4244115
-  entities retirés                             747
-  morceaux                                     17237
-  poi retirés                                  1429
-identiques 72868651, différents 0, blocs-entités 82218, lumière faite {0: 2567}
-Monde copie : 2706 Mo, 1215 fichiers
-Sauvegarde complete faite et verifiee.
-Fiches relues : 2 joueurs, dont 1 ramenes au depart ; places de retour corrigees : 4
-Envoi verifie, fichier par fichier : 49
-Ville en place.
-Serveur relance : demarrage termine 1 fois ; morceaux illisibles 0 ; plantage 0
-Anciens fichiers gardes dans sauvegarde_avant_nemrath.
+Fichiers pris : 36
+bord comparé : 64084 colonnes, écart nul 97.2 %, 1 bloc au plus 99.8 %, plus de 3 blocs 0.07 %, pire 9
+    [3817  512] -9
+    [3802  517] -9
+    [3764  663] -6
+    [3814  530] -6
+    [3394  -65] 5
+    [3397  -65] 5
+    [3573  -65] 9
+    [3685  -65] 5
+    [3701  -65] 5
+    [3362   66] -4
+    [3365   66] -4
+    [3368   66] -4
+morceaux réécrits 5018
+  blocs de l'île                               40602974
+  blocs-entités posés                          241
+  branches gardées                             16
+  branches retirées                            45
+  colonnes                                     989843
+  morceaux                                     5018
+branches des arbres voisins gardées 16
+identiques 467205880, différents 0, blocs-entités 241 sur 241, lumière faite {0: 5017}
+joueurs posés sur le parvis : 0
+Taille du monde : 4956 Mo. Essai fini, rien n'a change.
