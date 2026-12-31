@@ -1,2 +1,2 @@
-mode=nemrath
-# ville de Nemrath en ligne, 29/12, accord ecrit de Schibi
+mode=ileessai
+# ile de la Tour : essai sur une copie, rien ne change
