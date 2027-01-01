@@ -1,2 +1,2 @@
-mode=ile
-# ile de la Tour : pose sur le monde du serveur (oui ecrit de Schibi, 31/12)
+mode=ileessai
+# ile de la Tour version 9 : essai en lecture seule sur les fichiers du serveur

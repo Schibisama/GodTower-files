@@ -15,7 +15,10 @@ mkdir -p ~/.ssh; printf '%s\n' "$EMPREINTE" | grep -oE '(ssh-[a-z0-9-]+|ecdsa-sh
 S() { lftp -c "set cmd:fail-exit yes; set sftp:auto-confirm no; set net:max-retries 4; set net:timeout 40; open --env-password -u $UTIL -p ${PORT:-22} sftp://$HOTE; $1"; }
 liste() { S "cls -1 $1" | tr -d '\r' | sed 's|/$||; s|.*/||'; }
 T=$(mktemp -d); K=/nemrath.cle.pem; racine=$(liste "/")
-S "get $K -o $T/k" > /dev/null; mkdir "$T/p"; openssl pkeyutl -decrypt -inkey "$T/k" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in monde/ile.cle -out "$T/aes"; openssl enc -d -aes-256-cbc -pbkdf2 -pass "file:$T/aes" -in monde/ile.bin | tar xz -C "$T/p"; P=$T/p; echo "Plans ouverts."
+S "get $K -o $T/k" > /dev/null; mkdir "$T/p"; openssl pkeyutl -decrypt -inkey "$T/k" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in monde/ile.cle -out "$T/aes"; openssl enc -d -aes-256-cbc -pbkdf2 -pass "file:$T/aes" -in monde/ile.bin | tar xz -C "$T/p"; P=$T/p
+# plan de la version deja posee (8) : sert seulement a compter ce que des joueurs auraient change ou depose sur l'ile
+mkdir "$T/p8"; openssl pkeyutl -decrypt -inkey "$T/k" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in monde/ile8.cle -out "$T/aes8"; openssl enc -d -aes-256-cbc -pbkdf2 -pass "file:$T/aes8" -in monde/ile8.bin | tar xz -C "$T/p8"; echo "Plans ouverts."
+joueurs() { python3 -I "$P/ile_poser.py" depose "$W" "$T/p8/plan.npz" "$T/p8/plan.json" | tee "$T/dep"; grep -q "^Rien de depose" "$T/dep" || [ "$mode" = ileessai ] || fin "Quelque chose a ete depose sur l'ile : rien n'est change, a regarder avec Schibi."; }
 S "get /server.properties -o $T/sp" > /dev/null; M=$(tr -d '\r' < "$T/sp" | sed -n 's/^level-name=//p'); M=${M:-world}; : > "$T/sp"
 [[ "$M" =~ ^[A-Za-z0-9_-]+$ ]] || fin "Nom du monde inattendu : arret."
 la=$(liste "/$M/"); printf '%s\n' "$la" | grep -qx level.dat || fin "Dossier du monde introuvable : arret."
@@ -30,11 +33,11 @@ PY
   $I poser "$W" "$P/plan.npz" "$P/plan.json" "$N"
   mkdir -p "$T/vu/region"; rm -f "$T"/vu/region/*; cp "$W"/region/*.mca "$T/vu/region/"; cp "$N"/region/*.mca "$T/vu/region/"; $I controle "$T/vu" "$P/plan.npz" "$P/plan.json" | tee "$T/ctl"; grep -q "différents 0," "$T/ctl" || fin "L'ile relue n'est pas celle du plan : rien n'est change."; }
 if [ "$mode" = ileessai ]; then
-  prendre; poser; mkdir -p "$T/a/playerdata"; S "get /$M/level.dat -o $T/a/level.dat; mirror --include-glob *.dat /$M/playerdata $T/a/playerdata" > /dev/null; cp monde/adapter.py "$P/"; $I joueurs x "$P/plan.npz" "$P/plan.json" "$T/a/playerdata" "$P"
+  prendre; joueurs; poser; mkdir -p "$T/a/playerdata"; S "get /$M/level.dat -o $T/a/level.dat; mirror --include-glob *.dat /$M/playerdata $T/a/playerdata" > /dev/null; cp monde/adapter.py "$P/"; $I joueurs x "$P/plan.npz" "$P/plan.json" "$T/a/playerdata" "$P"
   echo "Taille du monde : $(S "du -sm /$M" | awk '{print $1}' | tail -1) Mo. Essai fini, rien n'a change."; exit 0
 fi
 [ "$mode" = ile ] || fin "Ordre inconnu"
-B=/sauvegarde_avant_ile; if printf '%s\n' "$racine" | grep -qx "${B#/}" || printf '%s\n' "$la" | grep -qx ile_neuf; then fin "Reste d'une pose precedente : a regarder avant."; fi
+B=/sauvegarde_avant_ile9; if printf '%s\n' "$racine" | grep -qx "${B#/}" || printf '%s\n' "$la" | grep -qx ile_neuf; then fin "Reste d'une pose precedente : a regarder avant."; fi
 adr=$(python3 -c "import json;print(json.load(open('launcher-settings.json'))['server'])")
 ouvert() { timeout 5 bash -c "exec 3<>/dev/tcp/${adr%:*}/${adr##*:}" 2>/dev/null; }
 ordre() {
@@ -48,7 +51,7 @@ echange=0; fini=0
 relance() { r=$?; if [ $fini = 0 ] && [ $echange = 0 ]; then ordre start || ordre restart || true; echo "Arret en route : le monde n'a pas change, serveur relance."; fi; exit $r; }; trap relance EXIT
 for i in $(seq 60); do if ouvert; then sleep 5; else break; fi; done; sleep 30
 if ouvert; then fin "Le serveur ne reste pas arrete."; fi; echo "Serveur arrete."
-prendre; poser
+prendre; joueurs; poser
 mkdir -p "$T/a/playerdata"; S "get /$M/level.dat -o $T/a/level.dat; mirror --include-glob *.dat /$M/playerdata $T/a/playerdata" > /dev/null; cp -r "$T/a" "$T/avant"
 # sauvegarde sur le serveur de tout ce qui va changer (fichiers du monde de la zone, fiches, level.dat), relue octet par octet. Le reste du monde n'est pas touche.
 mkdir -p "$T/tout"; cp -r "$W/." "$T/tout/"; cp -r "$T/a/playerdata" "$T/a/level.dat" "$T/tout/"; S "mkdir $B; mirror -R --parallel=8 --no-perms $T/tout $B/monde" > /dev/null || fin "Sauvegarde refusee (place ?)."
