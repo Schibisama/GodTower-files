@@ -1,2 +1,2 @@
-mode=sensessai
-# meubles de l ile dans le bon sens (02/01)
+mode=sens
+# meubles et tombes de l ile dans le bon sens (02/01)
