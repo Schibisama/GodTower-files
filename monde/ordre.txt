@@ -1,2 +1,2 @@
-mode=ile
-# ile de la Tour version 9 : pose sur le monde du serveur (oui ecrit de Schibi, 01/01 : Faire les trois)
+mode=sensessai
+# meubles de l ile dans le bon sens (02/01)
