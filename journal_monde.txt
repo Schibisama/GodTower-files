@@ -1,34 +1,7 @@
-Monde, 01/01/2027 23:35 UTC
+Monde, 02/01/2027 02:02 UTC
 Outils prets.
-Plans ouverts.
-Serveur arrete.
-Fichiers pris : 38
-Rien de depose sur l'ile.
-bord comparé : 64112 colonnes, écart nul 97.3 %, 1 bloc au plus 99.8 %, plus de 3 blocs 0.07 %, pire 9
-    [3817  512] -9
-    [3802  517] -9
-    [3764  663] -6
-    [3814  530] -6
-    [3394  -65] 5
-    [3397  -65] 5
-    [3573  -65] 9
-    [3685  -65] 5
-    [3701  -65] 5
-    [3362   66] -4
-    [3365   66] -4
-    [3368   66] -4
-morceaux réécrits 5017
-  blocs de l'île                               41563369
-  blocs-entités d'avant retirés                241
-  blocs-entités posés                          241
-  branches gardées                             23
-  colonnes                                     989854
-  morceaux                                     5017
-branches des arbres voisins gardées 23
-identiques 467211065, différents 0, blocs-entités 241 sur 241, lumière faite {0: 5017}
-Sauvegarde de la zone faite et verifiee.
-joueurs posés sur le parvis : 0
-Envoi verifie, fichier par fichier : 9
-Ile en place.
-Serveur relance : demarrage termine 1 fois ; morceaux illisibles 0 ; plantage 0
-Anciens fichiers gardes dans sauvegarde_avant_ile9.
+Fichiers pris : 9
+avant : {'cases': 1981, 'envers': 1981, 'une case': 133, 'bon': 363}
+morceaux réécrits 154
+après : {'cases': 1981, 'bon': 1981, 'une case': 133, 'envers': 363}
+Essai fini, rien n'a change.
