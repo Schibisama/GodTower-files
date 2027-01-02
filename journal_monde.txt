@@ -1,7 +1,12 @@
-Monde, 02/01/2027 02:02 UTC
+Monde, 02/01/2027 02:07 UTC
 Outils prets.
+Serveur arrete.
 Fichiers pris : 9
 avant : {'cases': 1981, 'envers': 1981, 'une case': 133, 'bon': 363}
 morceaux réécrits 154
 après : {'cases': 1981, 'bon': 1981, 'une case': 133, 'envers': 363}
-Essai fini, rien n'a change.
+Sauvegarde faite et verifiee.
+Envoi verifie, fichier par fichier : 4
+Meubles de l'ile remis dans le bon sens.
+Serveur relance : demarrage termine 1 fois ; morceaux illisibles 0 ; plantage 0
+Anciens fichiers gardes dans sauvegarde_avant_sens.
